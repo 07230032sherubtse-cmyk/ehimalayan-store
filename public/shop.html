@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e_Himalayan Store - Create Account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+      font-family: 'Noto Serif', serif;
+      background-image: url('images/bhutanese-pattern.png');
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border: 2px solid #9b2d30;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('images/dragon-motif.png') no-repeat center;
+      background-size: 50%;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    .form-container > * { position: relative; z-index: 1; }
+    .btn {
+      background: linear-gradient(45deg, #9b2d30, #d4a017);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+    .otp-input { letter-spacing: 10px; font-size: 1.5rem; text-align: center; }
+    .live-badge { position: fixed; top: 20px; right: 20px; background: #16a34a; color: white; padding: 10px 20px; border-radius: 50px; font-weight: bold; z-index: 1000; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+  </style>
+</head>
+<body>
+
+  <div class="live-badge"></div>
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-4 sticky top-0 z-10 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <div class="flex items-center">
+        <a href="index.html" class="flex items-center">
+          <img src="/picture/logo.png" alt="e-Himalayan Store Logo" class="h-12 mr-3">
+          <h1 class="text-2xl font-bold">e-Himalayan Store</h1>
+        </a>
+      </div>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+        </ul>
+      </nav>
+      <select id="language-selector" class="bg-white text-black p-2 rounded">
+        <option value="en">English</option>
+        <option value="dz">Dzongkha</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Registration Form -->
+  <section class="container mx-auto py-12">
+    <div class="form-container">
+      <h2 class="text-3xl font-bold text-center mb-4 text-[#9b2d30]">Create Your Account</h2>
+      <p class="text-center text-gray-600 mb-8">Shop authentic Bhutanese crafts</p>
+
+      <!-- STEP 1: Registration Form -->
+      <form id="registerForm" class="space-y-6">
+        <div>
+          <label class="block font-bold mb-2">Full Name</label>
+          <input type="text" id="fullName" class="w-full p-3 border-2 border-[#d4a017] rounded-lg" required>
+        </div>
+        <div>
+          <label class="block font-bold mb-2">Email Address</label>
+          <input type="email" id="email" class="w-full p-3 border-2 border-[#d4a017] rounded-lg" required>
+        </div>
+        <div>
+          <label class="block font-bold mb-2">Password</label>
+          <input type="password" id="password" class="w-full p-3 border-2 border-[#d4a017] rounded-lg" required>
+        </div>
+        <button type="submit" class="btn w-full text-xl">Send Verification Code</button>
+      </form>
+
+      <!-- STEP 2: OTP Form (Hidden Initially) -->
+      <form id="otpForm" class="space-y-6 hidden">
+        <div class="text-center">
+          <p class="text-lg mb-4">We sent a 6-digit code to</p>
+          <p class="font-bold text-[#9b2d30]" id="otpEmail"></p>
+        </div>
+        <div>
+          <label class="block font-bold mb-2">Enter Code</label>
+          <input type="text" id="otp" maxlength="6" placeholder="000000" class="w-full p-4 text-center text-3xl tracking-widest border-2 border-[#d4a017] rounded-lg otp-input" required>
+        </div>
+        <button type="submit" class="btn w-full text-xl">Verify & Continue Shopping</button>
+        <p class="text-center text-sm text-gray-600 mt-4">
+          Didn't receive? <a href="#" id="resendOtp" class="text-blue-600 font-bold hover:underline">Resend Code</a>
+        </p>
+      </form>
+
+      <p class="text-center mt-8 text-gray-600">
+        Already have an account? <a href="login.html" class="text-blue-600 font-bold hover:underline">Log In</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white p-8 text-center">
+    <p class="text-2xl mb-2">Connecting the world with Bhutanese Culture and Craft</p>
+    <p>Email: ehimalayan.store@gmail.com</p>
+    <p>&copy; 2025 e_Himalayan Store • Handmade in Bhutan</p>
+  </footer>
+
+  <!-- UPDATED SCRIPT – ONLY 3 LINES CHANGED! -->
+  <script>
+    const API_BASE = 'http://localhost:5000/api/buyer';  // ← CHANGED TO /api/buyer
+
+    // STEP 1: Send Registration + OTP
+    document.getElementById('registerForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!fullName || !email || !password) return alert('Please fill all fields');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert('Invalid email');
+
+      try {
+        const res = await fetch(`${API_BASE}/register`, {  // ← /register
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, email, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg || 'Failed');
+
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('otpForm').classList.remove('hidden');
+        document.getElementById('otpEmail').textContent = email;
+        localStorage.setItem('pendingEmail', email);
+
+        alert('Verification code sent to your email! Check inbox/spam');
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    // STEP 2: Verify OTP
+    document.getElementById('otpForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const otp = document.getElementById('otp').value.trim();
+      const email = localStorage.getItem('pendingEmail');
+
+      if (otp.length !== 6 || !/^\d+$/.test(otp)) return alert('Enter valid 6-digit code');
+
+      try {
+        const res = await fetch(`${API_BASE}/verify-otp`, {  // ← /verify-otp
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, otp })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg || 'Invalid code');
+
+        localStorage.setItem('buyerToken', data.token);
+        localStorage.removeItem('pendingEmail');
+        alert('Welcome! Account created successfully.');
+        window.location.href = 'buyer.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    // Resend OTP
+    document.getElementById('resendOtp').onclick = async (e) => {
+      e.preventDefault();
+      const email = localStorage.getItem('pendingEmail');
+      if (!email) return alert('No email found');
+
+      try {
+        await fetch(`${API_BASE}/resend-otp`, {  // ← /resend-otp
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        alert('New code sent! Check your email');
+      } catch (err) {
+        alert('Failed to resend');
+      }
+    };
+  </script>
+</body>
+</html>

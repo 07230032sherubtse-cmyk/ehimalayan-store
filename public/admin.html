@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Himalayan Store - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="picture/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen font-sans" style="font-family: 'Noto Serif', serif;">
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center">
+        <img src="/picture/logo.png" alt="e_Himalayan Store Logo" class="h-12 mr-3">
+        <h1 class="text-2xl font-bold">e-Himalayan Admin</h1>
+      </a>
+      <div class="flex items-center space-x-6">
+        <span id="adminName" class="font-semibold">Admin</span>
+        <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg font-medium">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="container mx-auto px-6 py-12">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-blue-800 mb-4">Admin Dashboard</h2>
+      <p class="text-xl text-gray-700">Live data from cloud database</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <h3 class="text-5xl font-bold text-blue-700" id="totalSellers">0</h3>
+        <p class="text-gray-600 mt-2">Total Sellers</p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <h3 class="text-5xl font-bold text-green-700" id="totalBuyers">0</h3>
+        <p class="text-gray-600 mt-2">Total Buyers</p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <h3 class="text-5xl font-bold text-purple-700" id="totalProducts">0</h3>
+        <p class="text-gray-600 mt-2">Total Products</p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <h3 class="text-5xl font-bold text-yellow-700" id="totalOrders">0</h3>
+        <p class="text-gray-600 mt-2">Total Orders</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="border-b border-gray-200">
+        <nav class="flex flex-wrap">
+          <!-- REMOVED: Pending Sellers Tab -->
+          <button onclick="showTab('sellers')" class="tab-btn active px-6 py-3 text-lg font-semibold">All Sellers</button>
+          <button onclick="showTab('buyers')" class="tab-btn px-6 py-3 text-lg font-semibold">Buyers</button>
+          <button onclick="showTab('products')" class="tab-btn px-6 py-3 text-lg font-semibold">Products</button>
+          <button onclick="showTab('orders')" class="tab-btn px-6 py-3 text-lg font-semibold">Orders</button>
+        </nav>
+      </div>
+
+      <!-- ALL SELLERS TAB (was "Approved") -->
+      <div id="sellers" class="tab-content p-8">
+        <h3 class="text-2xl font-bold mb-4 text-blue-700">All Registered Sellers</h3>
+        <div id="sellersList" class="space-y-4"></div>
+      </div>
+
+      <!-- BUYERS TAB -->
+      <div id="buyers" class="tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold mb-4">All Buyers</h3>
+        <div id="buyersList" class="space-y-4"></div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="products" class="tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold mb-4">All Products</h3>
+        <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div id="orders" class="tab-content p-8 hidden">
+        <h3 class="text-2xl font-bold mb-4">Recent Orders</h3>
+        <div id="ordersList" class="space-y-6"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50">
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const API = 'http://localhost:5000/api/admin';
+    const token = localStorage.getItem('adminToken');
+    if (!token) window.location.href = 'admin-login.html';
+
+    let sellers = [], buyers = [], products = [], orders = [];
+
+    async function loadData() {
+      try {
+        const [sRes, bRes, prodRes, oRes] = await Promise.all([
+          fetch(`${API}/sellers`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/buyers`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/products`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/orders`, { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+
+        sellers = await sRes.json();
+        buyers = await bRes.json();
+        products = await prodRes.json();
+        orders = await oRes.json();
+
+        document.getElementById('totalSellers').textContent = sellers.length;
+        document.getElementById('totalBuyers').textContent = buyers.length;
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalOrders').textContent = orders.length;
+
+        renderSellers();
+        renderBuyers();
+        renderProducts();
+        renderOrders();
+      } catch (err) {
+        showToast('Failed to load data', 'error');
+      }
+    }
+
+    function renderSellers() {
+      const list = document.getElementById('sellersList');
+      list.innerHTML = sellers.length === 0 
+        ? '<p class="text-gray-500">No sellers registered yet</p>'
+        : sellers.map(s => `
+          <div class="bg-gray-50 p-6 rounded-lg border flex justify-between items-center">
+            <div>
+              <h4 class="font-bold text-lg">${s.fullName || 'Unnamed'}</h4>
+              <p class="text-gray-600">${s.email} | ${s.businessName}</p>
+              <p class="text-sm text-gray-500">
+                Phone: ${s.phone} | CID: ${s.cidNumber} | 
+                Products: <strong>${s.productCount || 0}</strong>
+              </p>
+            </div>
+            <div class="space-x-2">
+              <button onclick="toggleBlock('${s._id}', ${s.isBlocked})" 
+                class="px-4 py-2 rounded text-white font-medium ${s.isBlocked ? 'bg-green-600' : 'bg-red-600'}">
+                ${s.isBlocked ? 'Unblock' : 'Block'}
+              </button>
+              <button onclick="deleteSeller('${s._id}')" 
+                class="bg-red-600 text-white px-4 py-2 rounded font-medium hover:bg-red-700">
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    async function toggleBlock(id, isBlocked) {
+      if (!confirm(`${isBlocked ? 'Unblock' : 'Block'} this seller?`)) return;
+      try {
+        await fetch(`${API}/toggle-block-seller/${id}`, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        showToast(`Seller ${isBlocked ? 'unblocked' : 'blocked'}`);
+        loadData();
+      } catch {
+        showToast('Failed', 'error');
+      }
+    }
+
+    async function deleteSeller(id) {
+      if (!confirm('Permanently delete this seller?')) return;
+      try {
+        await fetch(`${API}/delete-seller/${id}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        showToast('Seller deleted');
+        loadData();
+      } catch {
+        showToast('Failed', 'error');
+      }
+    }
+
+    // Keep renderBuyers, renderProducts, renderOrders (unchanged)
+
+    function showTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+      document.getElementById(tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMsg');
+      msgEl.textContent = msg;
+      toast.className = `fixed bottom-6 right-6 ${type === 'error' ? 'bg-red-600' : 'bg-green-600'} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function logout() {
+      localStorage.removeItem('adminToken');
+      window.location.href = 'admin-login.html';
+    }
+
+    loadData();
+  </script>
+
+  <style>
+    .tab-btn { background: #f3f4f6; color: #374151; }
+    .tab-btn.active { background: white; color: #1d4ed8; border-bottom: 3px solid #1d4ed8; }
+  </style>
+</body>
+</html>

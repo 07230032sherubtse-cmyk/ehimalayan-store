@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Himalayan Store - Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+   
+</head>
+<body class="bg-green-50 font-sans text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center mb-2 md:mb-0">
+                <a href="index.html" class="flex items-center">
+                    <img src="/picture/logo.png" alt="e-Himalayan Store Logo" class="h-12 mr-3">
+                    
+                    <h1 class="text-2xl font-bold">e-Himalayan Store</h1>
+                </a>
+            </div>
+            <nav class="mb-2 md:mb-0">
+                <ul class="flex flex-wrap space-x-6 text-lg">
+                    
+                    <li><a href="index.html" class="hover:underline">Home</a></li>
+                    <li><a href="about.html" class="hover:underline">About Us</a></li>
+                    <li><a href="contact.html" class="underline font-bold">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <a href="login.html" class="bg-white text-blue-600 px-5 py-2 rounded-lg hover:bg-gray-100 font-medium">Login</a>
+                <a href="index.html" class="bg-green-500 text-white px-5 py-2 rounded-lg hover:bg-green-600 font-medium">Sign up</a>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Header -->
+    <section class="container mx-auto py-16 text-center px-4">
+        <h2 class="text-4xl font-bold mb-4 text-blue-800">Get in Touch with e_Himalayan</h2>
+        <p class="text-lg max-w-3xl mx-auto text-gray-700">We are here to help you 24/7. Whether you have a question about selling, buying, or Bhutanese crafts — we’re listening!</p>
+    </section>
+
+    <!-- Contact Form + Info Side by Side -->
+    <section class="container mx-auto py-12 px-4">
+        <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            <!-- Form -->
+            <div class="bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-6 text-purple-700">Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" name="name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                    </div>
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" name="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                    </div>
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <input type="text" name="subject" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                    </div>
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone (optional)</label>
+                        <input type="tel" name="phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea name="message" rows="5" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold text-lg hover:from-purple-700 hover:to-pink-700 transition">
+                        Send Message
+                    </button>
+                </form>
+                <p id="formStatus" class="mt-4 text-center font-medium"></p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="bg-gradient-to-br from-blue-50 to-green-50 p-8 rounded-xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-8 text-blue-800">Contact Information</h3>
+                <div class="space-y-6 text-lg">
+                    <div class="flex items-center">
+                        <div class="bg-blue-600 text-white p-4 rounded-full mr-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Address</p>
+                            <p>Changzamtok, Thimphu<br>Bhutan 11001</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-green-600 text-white p-4 rounded-full mr-4">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Phone</p>
+                            <p>+975 17123456</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-purple-600 text-white p-4 rounded-full mr-4">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Email</p>
+                            <p>ehimalayan.store@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-orange-600 text-white p-4 rounded-full mr-4">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Support Hours</p>
+                            <p>24/7 – We never sleep!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 text-center">
+        <p class="text-xl mb-3">Connecting the World with Bhutanese Culture & Craft</p>
+        <p class="mb-2">Email: ehimalayan.store@gmail.com | Phone: +975 17123456</p>
+        <p>&copy; 2025 e_Himalayan Store. Made with <span class="text-red-500">♥</span> in Thimphu, Bhutan</p>
+    </footer>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    status.textContent = 'Sending...';
+
+    const data = {
+        name: document.querySelector('[name="name"]').value,
+        email: document.querySelector('[name="email"]').value,
+        subject: document.querySelector('[name="subject"]').value,
+        phone: document.querySelector('[name="phone"]').value,
+        message: document.querySelector('[name="message"]').value
+    };
+
+    try {
+        const res = await fetch('http://localhost:5000/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        status.textContent = result.msg;
+        status.className = res.ok ? 'text-green-600' : 'text-red-600';
+    } catch (err) {
+        status.textContent = 'Network error: ' + err.message;
+        status.className = 'text-red-600';
+    }
+});
+</script>
+</body>
+</html>

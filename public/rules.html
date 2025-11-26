@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="rulesTitle">e-Himalayan Store - Rules and Regulations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+            font-family: 'Noto Serif', serif;
+            position: relative;
+            background-image: url('images/bhutanese-pattern.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(45deg, #9b2d30, #d4a017);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+        }
+        .rules-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fffaf0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #9b2d30;
+            position: relative;
+        }
+        .rules-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/dragon-motif.png') no-repeat center;
+            background-size: 30%;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        .rules-container > * {
+            position: relative;
+            z-index: 1;
+        }
+        .section-card {
+            background: #ecfdf5;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #16a34a;
+            margin-bottom: 20px;
+        }
+        .section-card h3 {
+            color: #9b2d30;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .section-card p, .section-card li {
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .btn {
+            background: #16a34a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #15803d;
+        }
+        .back-btn {
+            background: #9b2d30;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .back-btn:hover {
+            background: #7f1d1d;
+        }
+        @media (max-width: 768px) {
+            .rules-container {
+                margin: 20px;
+                padding: 15px;
+            }
+            .back-btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky-header text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center">
+                   <img src="/picture/logo.png" alt="e-Himalayan Store Logo" class="h-12 mr-3">
+                    <h1 class="text-2xl font-bold" data-key="home">e-Himalayan Store</h1>
+                </a>
+            </div>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="index.html" class="hover:underline" data-key="home">Home</a></li>
+                    <li><a href="#" class="hover:underline" onclick="logout()" data-key="logout">Logout</a></li>
+                </ul>
+            </nav>
+            <div>
+                <select id="language-selector" class="bg-white text-black p-2 rounded" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="dz">Dzongkha</option>
+                    <option value="hi">Hindi</option>
+                    <option value="zh">Mandarin</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <section class="rules-container">
+        <h2 class="text-2xl font-bold mb-6 text-center text-[#9b2d30]">Rules and Regulations</h2>
+        <div class="section-card">
+            <h3>1. User Responsibilities</h3>
+            <p>By using e_Himalayan Store, you agree to the following responsibilities:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Account Creation</strong>: You must create an account with accurate and complete information, including a valid email address and password. You are responsible for maintaining the confidentiality of your account credentials.</li>
+                <li><strong>Accurate Information</strong>: Provide truthful and up-to-date information during registration, checkout, and customization processes. e_Himalayan Store is not responsible for issues arising from incorrect information.</li>
+                <li><strong>Prohibited Behavior</strong>: You may not use the website for unlawful purposes, including fraud, harassment, or distribution of malicious content. Accounts engaging in such activities will be suspended.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>2. Orders and Payments</h3>
+            <p>All orders placed on e_Himalayan Store are subject to the following terms:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Order Confirmation</strong>: Orders are confirmed upon successful payment. You will receive an order confirmation email with details of your purchase.</li>
+                <li><strong>Payment Methods</strong>: We accept payments via Credit Card, Bank of Bhutan Limited (BNBL), and Bhutan National Bank Limited (BOBL). All payments must be completed in Bhutanese Ngultrum (Nu).</li>
+                <li><strong>Cancellations</strong>: Orders can be canceled within 24 hours of placement by contacting <a href="mailto:support@ehimalayanstore.com" class="text-[#16a34a] hover:underline">support@ehimalayanstore.com</a>. Cancellations after this period are subject to our discretion.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>3. Product Customization</h3>
+            <p>Customized products are subject to the following rules:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Allowed Content</strong>: Customization requests (e.g., text, designs) must not contain offensive, illegal, or copyrighted material. e_Himalayan Store reserves the right to reject inappropriate content.</li>
+                <li><strong>Non-Refundable</strong>: Customized products are non-returnable and non-refunded unless defective or incorrectly fulfilled by us.</li>
+                <li><strong>Customer Approval</strong>: You must review and approve customization details before production. Once approved, changes cannot be made.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>4. Shipping and Delivery</h3>
+            <p>We strive to deliver your orders promptly and securely:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Estimated Time</strong>: Shipping within Bhutan takes 5-7 business days; international shipping takes 10-15 business days. Times are estimates and may vary.</li>
+                <li><strong>Delay Policy</strong>: e_Himalayan Store is not liable for delays due to unforeseen circumstances (e.g., weather, customs). We will notify you of significant delays.</li>
+                <li><strong>Ownership Transfer</strong>: Ownership of products transfers to you upon delivery. Risk of loss passes when the carrier takes possession.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>5. Returns and Refunds</h3>
+            <p>We want you to be satisfied with your purchase:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Conditions for Returns</strong>: Non-customized products may be returned within 14 days of receipt if unused and in original packaging. Contact <a href="mailto:support@ehimalayanstore.com" class="text-[#16a34a] hover:underline">support@ehimalayanstore.com</a> to initiate a return.</li>
+                <li><strong>Non-Returnable Items</strong>: Customized products, perishable goods, and items marked as final sale are non-returnable.</li>
+                <li><strong>Refund Time</strong>: Approved refunds are processed within 7-10 business days to the original payment method. Shipping costs are non-refunded.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>6. Privacy and Data Protection</h3>
+            <p>We value your privacy and protect your data:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Data Collection</strong>: We collect personal information (e.g., name, email, address, payment details) to process orders, provide customer support, and improve our services.</li>
+                <li><strong>Data Protection</strong>: Your data is stored securely using industry-standard encryption. We do not share your information with third parties except as required for order fulfillment (e.g., shipping partners).</li>
+                <li><strong>Access and Control</strong>: You may request access to or deletion of your data by contacting <a href="mailto:support@ehimalayanstore.com" class="text-[#16a34a] hover:underline">support@ehimalayanstore.com</a>.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>7. Prohibited Activities</h3>
+            <p>The following activities are strictly prohibited on e_Himalayan Store:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Fraud</strong>: Attempting to use stolen payment methods or engage in fraudulent transactions will result in account suspension and legal action.</li>
+                <li><strong>Misuse</strong>: Using the website to distribute malware, spam, or engage in unauthorized access is prohibited.</li>
+                <li><strong>Intellectual Property Violation</strong>: Uploading or requesting content that infringes on copyrights, trademarks, or other intellectual property rights is not allowed.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>8. Updates to Terms</h3>
+            <p>e_Himalayan Store reserves the right to update these Rules and Regulations at any time:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Modifications</strong>: Changes will be posted on this page with the updated effective date.</li>
+                <li><strong>Notification</strong>: Significant changes will be communicated via email or a website notice at least 30 days in advance.</li>
+                <li><strong>Continued Use</strong>: Your continued use of the website after updates constitutes acceptance of the new terms.</li>
+            </ul>
+        </div>
+        <div class="section-card">
+            <h3>9. Contact Information</h3>
+            <p>For questions, concerns, or support, please contact us:</p>
+            <ul class="list-disc pl-5">
+                <li><strong>Email</strong>: <a href="mailto:support@ehimalayanstore.com" class="text-[#16a34a] hover:underline">support@ehimalayanstore.com</a></li>
+                <li><strong>Phone</strong>: +975-1234-5678</li>
+                <li><strong>Address</strong>: e_Himalayan Store, Thimphu TechPark, Thimphu, Bhutan</li>
+            </ul>
+        </div>
+        <button class="back-btn" onclick="goBack()" data-key="back">Back</button>
+    </section>
+
+    <footer class="bg-gray-800 text-white p-4 text-center">
+        <p class="mb-2" data-key="footerTagline">Connecting the world with Bhutanese Culture and craft</p>
+        <p class="mb-2">Email: <span data-key="email">support@ehimalayanstore.com</span></p>
+        <p>&copy; 2025 e_Himalayan Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('rules.html: DOMContentLoaded');
+
+            // Update cart badge
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const cartBadge = document.getElementById('cartBadge');
+                if (cartBadge) {
+                    cartBadge.textContent = cart.length;
+                    console.log('Cart badge updated:', cart.length);
+                } else {
+                    console.error('cartBadge element not found');
+                }
+            } catch (e) {
+                console.error('Error updating cart badge:', e);
+            }
+
+            window.logout = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('cart');
+                    localStorage.removeItem('savedForLater');
+                    console.log('Logged out, cleared cart and saved items');
+                    window.location.href = 'index.html';
+                }
+            };
+
+            window.goBack = function() {
+                console.log('Back button clicked');
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    console.log('No history available, redirecting to index.html');
+                    window.location.href = 'index.html';
+                }
+            };
+        });
+    </script>
+     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+     <script src="script.js"></script>
+</body>
+</html>

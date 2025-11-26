@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - e-Himalayan Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+      font-family: 'Noto Serif', serif;
+      background-image: url('images/bhutanese-pattern.png');
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .live-badge { position: fixed; top: 20px; right: 20px; background: #16a34a; color: white; padding: 10px 20px; border-radius: 50px; font-weight: bold; z-index: 1000; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .tab { background: #d4a017; color: white; padding: 12px 24px; border-radius: 12px 12px 0 0; cursor: pointer; font-weight: bold; }
+    .tab-active { background: #9b2d30; }
+    .form-box { background: white; border: 4px solid #9b2d30; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+    .back-btn { position: fixed; top: 20px; left: 20px; background: #9b2d30; color: white; padding: 12px 20px; border-radius: 50px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s; }
+    .back-btn:hover { background: #7c1f22; transform: translateY(-3px); }
+    .error-msg { color: #dc2626; font-weight: bold; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 relative">
+
+  <div class="live-badge">LIVE FROM COMPASS</div>
+  <button onclick="window.location.href='index.html'" class="back-btn">Back to Home</button>
+
+  <div class="form-box p-10 w-full max-w-lg">
+    <div class="text-center mb-8">
+      <img src="/picture/logo.png" alt="e-Himalayan Store Logo" class="h-12 mr-3">
+      <h1 class="text-4xl font-bold text-[#9b2d30] mt-4">Welcome Back</h1>
+    </div>
+
+    <!-- TABS -->
+    <div class="flex justify-center mb-8 space-x-2">
+      <div id="sellerTab" class="tab tab-active">SELLER</div>
+      <div id="buyerTab" class="tab">BUYER</div>
+      <div id="adminTab" class="tab">ADMIN</div>
+    </div>
+
+    <!-- SELLER LOGIN -->
+    <form id="sellerForm" class="space-y-6">
+      <input type="email" id="sellerEmail" placeholder="Business Email" class="w-full p-4 border-2 border-[#d4a017] rounded-lg text-lg" required>
+      <input type="password" id="sellerPassword" placeholder="Password" class="w-full p-4 border-2 border-[#d4a017] rounded-lg text-lg" required>
+      <div id="sellerError" class="error-msg hidden"></div>
+      <button type="submit" class="w-full bg-gradient-to-r from-[#9b2d30] to-[#d4a017] text-white py-4 rounded-lg font-bold text-xl">Login to Dashboard</button>
+      <p class="text-center text-sm"><a href="#" id="forgotSeller" class="text-red-600 font-bold hover:underline">Forgot Password?</a></p>
+    </form>
+
+    <!-- BUYER LOGIN -->
+    <form id="buyerForm" class="space-y-6 hidden">
+      <input type="email" id="buyerEmail" placeholder="Your Email" class="w-full p-4 border-2 border-[#d4a017] rounded-lg text-lg" required>
+      <input type="password" id="buyerPassword" placeholder="Password" class="w-full p-4 border-2 border-[#d4a017] rounded-lg text-lg" required>
+      <div id="buyerError" class="error-msg hidden"></div>
+      <button type="submit" class="w-full bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white py-4 rounded-lg font-bold text-xl">Login to Shop</button>
+      <p class="text-center text-sm"><a href="#" id="forgotBuyer" class="text-red-600 font-bold hover:underline">Forgot Password?</a></p>
+    </form>
+
+    <!-- ADMIN LOGIN -->
+    <form id="adminForm" class="space-y-6 hidden">
+      <input type="email" id="adminEmail" placeholder="Admin Email"
+        class="w-full p-4 border-2 border-red-700 rounded-lg text-lg" required>
+      <input type="password" id="adminPassword" placeholder="Password"
+        class="w-full p-4 border-2 border-red-700 rounded-lg text-lg" required>
+      <div id="adminError" class="error-msg hidden"></div>
+      <button type="submit"
+        class="w-full bg-gradient-to-r from-red-700 to-yellow-600 text-white py-4 rounded-lg font-bold text-xl">
+        Login as Admin
+      </button>
+    </form>
+
+    <!-- MODAL -->
+    <div id="forgotModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+      <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border-4 border-[#9b2d30]">
+        <h2 class="text-2xl font-bold text-center mb-6 text-[#9b2d30]">Reset Password</h2>
+        <input type="email" id="resetEmail" placeholder="Enter your email" class="w-full p-4 border-2 border-[#d4a017] rounded-lg mb-4" required>
+        <div class="flex space-x-4">
+          <button id="sendReset" class="flex-1 bg-[#d4a017] text-white py-3 rounded-lg font-bold">Send Reset Link</button>
+          <button id="cancelReset" class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-bold">Cancel</button>
+        </div>
+        <div id="resetMsg" class="mt-4 text-center font-bold"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    /* ---------------- TAB SWITCHING ---------------- */
+    document.getElementById('sellerTab').onclick = () => switchTab('seller');
+    document.getElementById('buyerTab').onclick = () => switchTab('buyer');
+    document.getElementById('adminTab').onclick = () => switchTab('admin');
+
+    function switchTab(role) {
+      ['sellerTab','buyerTab','adminTab'].forEach(id =>
+        document.getElementById(id).classList.remove('tab-active')
+      );
+
+      ['sellerForm','buyerForm','adminForm'].forEach(id =>
+        document.getElementById(id).classList.add('hidden')
+      );
+
+      document.getElementById(role + 'Tab').classList.add('tab-active');
+      document.getElementById(role + 'Form').classList.remove('hidden');
+    }
+
+    /* ---------------- FORGOT PASSWORD ---------------- */
+    document.getElementById('forgotSeller').onclick = (e) => { e.preventDefault(); localStorage.setItem('resetRole', 'seller'); showModal(); };
+    document.getElementById('forgotBuyer').onclick = (e) => { e.preventDefault(); localStorage.setItem('resetRole', 'buyer'); showModal(); };
+    document.getElementById('cancelReset').onclick = () => hideModal();
+
+    function showModal() {
+      document.getElementById('forgotModal').classList.remove('hidden');
+      document.getElementById('resetEmail').value = '';
+      document.getElementById('resetMsg').textContent = '';
+    }
+    function hideModal() {
+      document.getElementById('forgotModal').classList.add('hidden');
+    }
+
+    document.getElementById('sendReset').onclick = async () => {
+      const email = document.getElementById('resetEmail').value.trim();
+      const role = localStorage.getItem('resetRole');
+      const msgDiv = document.getElementById('resetMsg');
+
+      if (!email) {
+        msgDiv.textContent = 'Enter your email';
+        msgDiv.style.color = 'red';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/${role}/forgot`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg || 'Failed to send');
+
+        msgDiv.textContent = 'Reset link sent ✔';
+        msgDiv.style.color = 'green';
+        setTimeout(hideModal, 2000);
+      } catch (err) {
+        msgDiv.textContent = err.message;
+        msgDiv.style.color = 'red';
+      }
+    };
+
+    /* ---------------- SELLER LOGIN ---------------- */
+    document.getElementById('sellerForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = sellerEmail.value.trim();
+      const password = sellerPassword.value;
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/seller/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg);
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify({ role: 'seller', ...data.seller }));
+
+        window.location.href = 'seller-home.html';
+      } catch (err) {
+        sellerError.textContent = err.message;
+        sellerError.classList.remove('hidden');
+      }
+    };
+
+    /* ---------------- BUYER LOGIN ---------------- */
+    document.getElementById('buyerForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = buyerEmail.value.trim();
+      const password = buyerPassword.value;
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/buyer/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg);
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify({ role: 'buyer', ...data.buyer }));
+
+        window.location.href = 'buyer.html';
+      } catch (err) {
+        buyerError.textContent = err.message;
+        buyerError.classList.remove('hidden');
+      }
+    };
+
+    /* ---------------- ADMIN LOGIN ---------------- */
+    document.getElementById('adminForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = adminEmail.value.trim();
+      const password = adminPassword.value;
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.msg);
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify({ role: 'admin', ...data.admin }));
+
+        window.location.href = 'admin-dashboard.html';
+      } catch (err) {
+        adminError.textContent = err.message;
+        adminError.classList.remove('hidden');
+      }
+    };
+
+    /* ---------------- AUTO REDIRECT ---------------- */
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (token && user.role === 'seller') window.location.href = 'seller-home.html';
+    if (token && user.role === 'buyer') window.location.href = 'buyer.html';
+    if (token && user.role === 'admin') window.location.href = 'admin-dashboard.html';
+
+  </script>
+
+</body>
+</html>

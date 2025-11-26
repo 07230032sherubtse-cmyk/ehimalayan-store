@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>eHimalayan Store - Secure Payment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+      font-family: 'Noto Serif', serif;
+      background-image: url('images/bhutanese-pattern.png');
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 2rem auto; padding: 0 20px; }
+    .order-summary, .payment-form {
+      background: white;
+      border: 4px solid #9b2d30;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .checkout-btn {
+      background: linear-gradient(45deg, #16a34a, #15803d);
+      color: white;
+      padding: 20px 50px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 50px;
+      width: 100%;
+      margin-top: 20px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .checkout-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(22,163,74,0.4);
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .bank-btn {
+      background: #fff;
+      border: 2px solid #d4a017;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .bank-btn:hover, .bank-btn.selected {
+      background: #d4a017;
+      color: white;
+      transform: translateY(-5px);
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: white;
+      padding: 20px 40px;
+      border-radius: 50px;
+      font-weight: bold;
+      z-index: 9999;
+      box-shadow: 0 10px 30px rgba(22,163,74,0.5);
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.5s;
+    }
+    .notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 sticky top-0 z-50 shadow-2xl">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="/picture/logo.png" alt="Logo" class="h-14">
+        <h1 class="text-3xl font-bold">e-Himalayan Store</h1>
+      </a>
+      <button onclick="history.back()" class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold">Back to Cart</button>
+    </div>
+  </header>
+
+  <div class="container grid md:grid-cols-2 gap-10">
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+      <h2 class="text-3xl font-bold text-[#9b2d30] mb-6">Order Summary</h2>
+      <div id="orderItems"></div>
+      <div class="border-t-4 border-dashed border-[#d4a017] pt-6 mt-6">
+        <p class="flex justify-between text-xl"><span>Subtotal:</span> <span id="subtotal">Nu 0</span></p>
+        <p class="flex justify-between text-xl"><span>Tax (5% BST):</span> <span id="tax">Nu 0</span></p>
+        <p class="flex justify-between text-xl"><span>Shipping:</span> <span id="shipping">Nu 150</span></p>
+        <p class="flex justify-between text-3xl font-bold text-[#9b2d30] mt-6">
+          <span>Total to Pay:</span> <span id="total">Nu 0</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- PAYMENT FORM -->
+    <div class="payment-form">
+      <h2 class="text-3xl font-bold text-[#9b2d30] mb-6">Choose Payment Method</h2>
+      <form id="paymentForm">
+        <div class="space-y-6">
+
+          <!-- CARD -->
+          <label class="flex items-center gap-4 p-6 border-2 border-[#d4a017] rounded-xl cursor-pointer hover:bg-amber-50 transition">
+            <input type="radio" name="method" value="card" class="w-6 h-6" required>
+            <div class="flex-1">
+              <p class="font-bold text-xl">International Card</p>
+              <p class="text-gray-600">Visa • Mastercard • Amex • UnionPay</p>
+            </div>
+          </label>
+
+          <!-- BANK TRANSFER -->
+          <label class="flex items-center gap-4 p-6 border-2 border-[#d4a017] rounded-xl cursor-pointer hover:bg-amber-50 transition">
+            <input type="radio" name="method" value="bank" class="w-6 h-6" required>
+            <div class="flex-1">
+              <p class="font-bold text-xl">Bhutan Local Payment</p>
+              <p class="text-gray-600">mBoB • BNB Pay • BOBL • BNBL • TBank</p>
+            </div>
+          </label>
+
+          <!-- BANK FIELDS -->
+          <div id="bankFields" class="hidden space-y-6">
+            <p class="text-center text-lg font-bold text-gray-700">Select your bank:</p>
+            <div class="bank-grid">
+              <label class="bank-btn"><input type="radio" name="bank" value="mBoB" class="hidden"> mBoB</label>
+              <label class="bank-btn"><input type="radio" name="bank" value="BNB Pay" class="hidden"> BNB Pay</label>
+              <label class="bank-btn"><input type="radio" name="bank" value="BOBL" class="hidden"> BOBL</label>
+              <label class="bank-btn"><input type="radio" name="bank" value="BNBL" class="hidden"> BNBL</label>
+              <label class="bank-btn"><input type="radio" name="bank" value="TBank" class="hidden"> TBank</label>
+            </div>
+            <img src="/picture/qr.png" alt="QR Code" class="w-64 mx-auto rounded-2xl shadow-2xl border-4 border-[#d4a017]">
+            <!-- removed required attribute; validated in JS only when needed -->
+            <input type="text" id="journalNo" placeholder="Enter Journal / Transaction ID" class="w-full p-4 border-2 border-[#d4a017] rounded-xl">
+          </div>
+
+          <button type="submit" class="checkout-btn">
+            Complete Order & Pay Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="notification" class="notification">
+    Order placed successfully! Redirecting...
+  </div>
+
+  <script>
+    // Load cart
+    const cart = JSON.parse(localStorage.getItem('checkoutCart') || '[]');
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+      window.location.href = 'cart.html';
+    }
+
+    // Render items
+    document.getElementById('orderItems').innerHTML = cart.map(item => `
+      <div class="flex gap-6 mb-6 pb-6 border-b-2 border-dashed border-[#d4a017]">
+        <img src="${item.image || 'picture/default.jpg'}" alt="${item.name}" class="w-32 h-32 object-cover rounded-xl border-2 border-[#d4a017]">
+        <div>
+          <h3 class="font-bold text-xl text-[#9b2d30]">${item.name}</h3>
+          ${item.customization ? '<p class="text-purple-700 font-bold">Custom Design</p>' : ''}
+          <p>Quantity: ${item.quantity} × Nu ${item.price}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // Integer-only calculation
+    const subtotal = Math.round(cart.reduce((sum, i) => sum + i.price * i.quantity, 0));
+    const tax = Math.round(subtotal * 0.05);
+    const shipping = subtotal > 0 ? 150 : 0;
+    const total = subtotal + tax + shipping;
+
+    document.getElementById('subtotal').textContent = `Nu ${subtotal}`;
+    document.getElementById('tax').textContent = `Nu ${tax}`;
+    document.getElementById('shipping').textContent = `Nu ${shipping}`;
+    document.getElementById('total').textContent = `Nu ${total}`;
+
+    // Toggle fields for payment method
+    document.querySelectorAll('input[name="method"]').forEach(radio => {
+      radio.onchange = () => {
+        document.getElementById('bankFields').classList.toggle('hidden', radio.value !== 'bank');
+      };
+    });
+
+    // Bank selection UI
+    document.querySelectorAll('.bank-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bank-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const input = btn.querySelector('input');
+        if (input) input.checked = true;
+      });
+    });
+
+    // FINAL SUBMIT — orderId NOT REQUIRED
+    document.getElementById('paymentForm').onsubmit = async (e) => {
+      e.preventDefault();
+
+      const method = document.querySelector('input[name="method"]:checked')?.value;
+      if (!method) return alert('Please select payment method');
+
+      if (method === 'bank') {
+        const bank = document.querySelector('input[name="bank"]:checked');
+        const journalNo = document.getElementById('journalNo').value.trim();
+        if (!bank) return alert('Please select your bank');
+        if (!journalNo) return alert('Please enter Journal/Transaction ID');
+      }
+
+      const orderData = {
+        items: cart.map(i => ({
+          productId: i.id,
+          name: i.name,
+          image: i.image || '',
+          price: i.price,
+          quantity: i.quantity,
+          customization: i.customization || null
+        })),
+        subtotal,
+        tax,
+        shipping,
+        totalAmount: total,
+        paymentMethod: method,
+        shippingAddress: {
+          fullName: "Guest Buyer",
+          phone: "17123456",
+          addressLine1: "Thimphu",
+          city: "Thimphu",
+          district: "Thimphu",
+          country: "Bhutan"
+        }
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+          // Accept server orderId OR order._id, or proceed without one
+          const orderId = result.orderId || result.order?._id || null;
+
+          // Clear carts locally
+          localStorage.removeItem('buyerCart');
+          localStorage.removeItem('checkoutCart');
+
+          document.getElementById('notification').classList.add('show');
+
+          setTimeout(() => {
+  if (orderId) {
+    window.location.href = `thankyou.html?orderId=${orderId}`;
+  } else {
+    window.location.href = `thankyou.html`;
+  }
+}, 1500);
+
+
+        } else {
+          alert(result.msg || 'Order failed');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Cannot connect to server');
+      }
+    };
+  </script>
+</body>
+</html>

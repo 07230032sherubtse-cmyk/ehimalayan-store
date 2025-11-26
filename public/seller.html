@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seller Registration - e-Himalayan Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="/picture/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Serif', serif; }
+    .otp-input { width: 50px; height: 60px; font-size: 24px; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+    <div class="text-center mb-8">
+      <img src="/picture/logo.png" alt="Logo" class="h-16 mx-auto mb-4">
+      <h1 class="text-2xl font-bold text-blue-800">Seller Registration</h1>
+    </div>
+
+    <!-- STEP 1: REGISTER FORM -->
+    <form id="registerForm" class="space-y-4">
+      <input type="text" placeholder="Full Name" id="fullName" class="w-full p-3 border rounded-lg" required />
+      <input type="email" placeholder="Email" id="email" class="w-full p-3 border rounded-lg" required />
+      <input type="password" placeholder="Password" id="password" class="w-full p-3 border rounded-lg" required />
+      <input type="text" placeholder="Phone (Optional)" id="phone" class="w-full p-3 border rounded-lg" />
+      <input type="text" placeholder="Business Name" id="businessName" class="w-full p-3 border rounded-lg" required />
+      <input type="text" placeholder="CID Number" id="cidNumber" class="w-full p-3 border rounded-lg" required />
+      <input type="text" placeholder="Address" id="address" class="w-full p-3 border rounded-lg" />
+
+      <button type="submit" class="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800">
+        Register
+      </button>
+    </form>
+
+    <!-- STEP 2: OTP FORM -->
+    <div id="otpSection" class="hidden mt-6 text-center">
+      <p class="text-gray-700 mb-4">Enter 6-digit OTP sent to <span id="otpEmail" class="font-bold"></span></p>
+      <div class="flex justify-center gap-2 mb-4">
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+        <input type="text" maxlength="1" class="otp-input border-2 rounded-lg focus:border-blue-700 focus:outline-none" />
+      </div>
+      <button id="verifyBtn" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700">
+        Verify OTP
+      </button>
+
+      <p class="mt-4 text-sm">
+        Didn't receive? 
+        <a href="#" id="resendLink" class="text-blue-600 font-medium hover:underline">Resend OTP</a>
+        <span id="cooldown" class="text-red-600 font-bold hidden"></span>
+      </p>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="successMsg" class="hidden text-center mt-6 p-4 bg-green-100 text-green-800 rounded-lg">
+      <p class="font-bold">Verified! Redirecting to subscription...</p>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:5000/api/auth';
+    let sellerEmail = '';
+    let canResend = true;
+    let countdown;
+
+    // Auto-focus OTP
+    document.querySelectorAll('.otp-input').forEach((input, idx, inputs) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && idx < inputs.length - 1) {
+          inputs[idx + 1].focus();
+        }
+      });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && input.value === '' && idx > 0) {
+          inputs[idx - 1].focus();
+        }
+      });
+    });
+
+    // REGISTER
+    document.getElementById('registerForm').onsubmit = async e => {
+      e.preventDefault();
+      const data = {
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        phone: document.getElementById('phone').value,
+        businessName: document.getElementById('businessName').value,
+        cidNumber: document.getElementById('cidNumber').value,
+        address: document.getElementById('address').value
+      };
+
+      try {
+        const res = await fetch(`${API}/seller/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        alert(json.msg);
+
+        if (res.ok) {
+          sellerEmail = data.email;
+          document.getElementById('otpEmail').textContent = sellerEmail;
+          document.getElementById('registerForm').classList.add('hidden');
+          document.getElementById('otpSection').classList.remove('hidden');
+        }
+      } catch (err) {
+        alert('Registration failed');
+      }
+    };
+
+    // VERIFY OTP + SAVE TOKEN + REDIRECT TO SUBSCRIPTION
+    document.getElementById('verifyBtn').onclick = async () => {
+      const otp = Array.from(document.querySelectorAll('.otp-input')).map(i => i.value).join('');
+      if (otp.length !== 6) return alert('Enter 6-digit OTP');
+
+      try {
+        const res = await fetch(`${API}/seller/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: sellerEmail, otp })
+        });
+        const json = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('sellerToken', json.token);
+          localStorage.setItem('sellerEmail', sellerEmail);
+          document.getElementById('otpSection').classList.add('hidden');
+          document.getElementById('successMsg').classList.remove('hidden');
+          
+          setTimeout(() => {
+            window.location.href = 'subscription.html';  // ← FINAL FIX: Correct path
+          }, 1500);
+        } else {
+          alert(json.msg);
+        }
+      } catch {
+        alert('Verification failed');
+      }
+    };
+
+    // RESEND OTP WITH 60-SEC COOLDOWN
+    document.getElementById('resendLink').onclick = async e => {
+      e.preventDefault();
+      if (!canResend) return;
+
+      try {
+        const res = await fetch(`${API}/seller/resend-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: sellerEmail })
+        });
+        const json = await res.json();
+        alert(json.msg);
+
+        canResend = false;
+        document.getElementById('resendLink').classList.add('hidden');
+        const cooldownEl = document.getElementById('cooldown');
+        cooldownEl.classList.remove('hidden');
+        let sec = 60;
+        cooldownEl.textContent = `(${sec}s)`;
+        countdown = setInterval(() => {
+          sec--;
+          cooldownEl.textContent = `(${sec}s)`;
+          if (sec <= 0) {
+            clearInterval(countdown);
+            canResend = true;
+            document.getElementById('resendLink').classList.remove('hidden');
+            cooldownEl.classList.add('hidden');
+          }
+        }, 1000);
+      } catch {
+        alert('Failed to resend OTP');
+      }
+    };
+  </script>
+</body>
+</html>

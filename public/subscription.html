@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>e-Himalayan Store - Choose Your Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="/picture/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Serif', serif; background: linear-gradient(to bottom right, #ecfdf5, #dbeafe); }
+    .plan-card { 
+      border: 2px solid #fef3c7; 
+      transition: all 0.3s ease; 
+      cursor: pointer; 
+    }
+    .plan-card:hover { 
+      transform: translateY(-8px); 
+      border-color: #fbbf24; 
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .selected { 
+      border: 3px solid #f59e0b; 
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); 
+      transform: scale(1.03);
+    }
+    .coming-soon { 
+      opacity: 0.5; 
+      pointer-events: none; 
+      position: relative;
+    }
+    .coming-soon::after {
+      content: "Coming Soon";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #f59e0b;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 shadow-lg">
+    <div class="max-w-6xl mx-auto flex items-center justify-center gap-3">
+      <img src="/picture/logo.png" alt="e-Himalayan Logo" class="h-12">
+      <h1 class="text-3xl font-bold">Choose Your Plan</h1>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="container mx-auto py-12 max-w-5xl px-4">
+    <div class="text-center mb-10">
+      <h2 id="welcomeMsg" class="text-2xl font-semibold text-gray-800"></h2>
+      <p class="text-gray-600 mt-2">Select a plan to start selling on eHimalayan Store</p>
+    </div>
+
+    <!-- PLAN CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <!-- MONTHLY PLAN -->
+      <div class="plan-card p-8 bg-white rounded-2xl shadow-xl text-center" data-plan="monthly">
+        <h3 class="text-2xl font-bold text-green-600 mb-2">Monthly</h3>
+        <p class="text-5xl font-bold text-gray-800">Nu 1000</p>
+        <p class="text-sm text-gray-500 mb-6">per month</p>
+        <ul class="text-left text-gray-700 space-y-3 mb-8">
+          <li>Full Shop Access</li>
+          <li>Unlimited Products</li>
+          <li>Customer Support</li>
+          <li>Free Updates</li>
+          <li>Basic Analytics</li>
+        </ul>
+        <div class="h-10"></div> <!-- Spacer -->
+      </div>
+
+      <!-- PREMIUM PLAN (COMING SOON) -->
+      <div class="plan-card coming-soon p-8 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl text-center relative overflow-hidden">
+        <h3 class="text-2xl font-bold text-purple-700 mb-2">Premium</h3>
+        <p class="text-5xl font-bold text-gray-600">Nu 2000</p>
+        <p class="text-sm text-gray-500 mb-6">per month</p>
+        <ul class="text-left text-gray-600 space-y-3 mb-8">
+          <li>Everything in Monthly</li>
+          <li>Featured Listing</li>
+          <li>Priority Support</li>
+          <li>Advanced Analytics</li>
+        </ul>
+      </div>
+
+      <!-- ENTERPRISE PLAN (COMING SOON) -->
+      <div class="plan-card coming-soon p-8 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl text-center relative overflow-hidden">
+        <h3 class="text-2xl font-bold text-indigo-700 mb-2">Enterprise</h3>
+        <p class="text-5xl font-bold text-gray-600">Nu 3000</p>
+        <p class="text-sm text-gray-500 mb-6">per month</p>
+        <ul class="text-left text-gray-600 space-y-3 mb-8">
+          <li>Everything in Premium</li>
+          <li>Dedicated Manager</li>
+          <li>Custom Domain</li>
+          <li>API Access</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAY BUTTON -->
+    <div class="text-center">
+      <button id="payBtn" disabled class="bg-gray-400 text-white px-16 py-4 rounded-full text-xl font-bold cursor-not-allowed transition-all">
+        Select a Plan
+      </button>
+    </div>
+
+    <!-- BACK LINK -->
+    <div class="text-center mt-8">
+      <a href="seller-register.html" class="text-blue-600 hover:underline text-sm">Back to Registration</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const payBtn = document.getElementById('payBtn');
+      const welcomeMsg = document.getElementById('welcomeMsg');
+      let selectedPlan = null;
+
+      // === TOKEN & SELLER INFO CHECK ===
+      const token = localStorage.getItem('sellerToken');
+      if (!token) {
+        alert('Session expired. Please register again.');
+        window.location.href = 'seller-register.html';
+        return;
+      }
+
+      // === FETCH SELLER INFO FROM BACKEND (OPTIONAL, OR USE FROM verifyOTP) ===
+      // For now, use stored email or fallback
+      const sellerEmail = localStorage.getItem('sellerEmail') || 'Seller';
+      welcomeMsg.textContent = `Welcome back, ${sellerEmail.split('@')[0]}!`;
+
+      // === PLAN SELECTION ===
+      document.querySelectorAll('.plan-card:not(.coming-soon)').forEach(card => {
+        card.onclick = () => {
+          document.querySelectorAll('.plan-card').forEach(p => p.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedPlan = card.dataset.plan;
+
+          payBtn.disabled = false;
+          payBtn.textContent = `Pay Nu 1000 → Proceed`;
+          payBtn.className = 'bg-gradient-to-r from-green-500 to-green-600 text-white px-16 py-4 rounded-full text-xl font-bold hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all shadow-lg';
+        };
+      });
+
+      // === PROCEED TO PAYMENT ===
+      payBtn.onclick = () => {
+        if (!selectedPlan) return;
+        localStorage.setItem('selectedPlan', selectedPlan);
+        localStorage.setItem('selectedPrice', '1000');
+        window.location.href = 'payment.html';
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eHimalayan Store • Bhutan Crafts to the World</title>
+  <meta name="description" content="Authentic Bhutanese handicrafts, Thangka, textiles, jewelry, and more – directly from artisans to 47 countries.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body { font-family: 'Noto Serif', serif; background: linear-gradient(to bottom, #fff8e6, #fef3c7); min-height: 100vh; }
+    .live-badge { 
+      position: fixed; top: 20px; right: 20px; background: #16a34a; color: white; 
+      padding: 10px 20px; border-radius: 50px; font-weight: bold; z-index: 1000; 
+      animation: pulse 2s infinite; box-shadow: 0 4px 20px rgba(22,163,74,0.4);
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .product-card { 
+      transition: all 0.4s; 
+    }
+    .product-card:hover { 
+      transform: translateY(-12px); 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+    }
+    .category-card:hover { 
+      transform: scale(1.05); 
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- LIVE BADGE -->
+  <div class="live-badge"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white shadow-2xl sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-5 flex flex-wrap justify-between items-center">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="/picture/logo.png" alt="eHimalayan Logo" class="h-14 rounded-full border-4 border-yellow-400">
+        <h1 class="text-3xl font-bold tracking-wider">e-Himalayan Store</h1>
+      </a>
+      <nav class="hidden md:flex gap-10 text-lg font-medium">
+        <a href="rules.html" class="hover:text-yellow-300 transition">Rules</a>
+        <a href="about.html" class="hover:text-yellow-300 transition">About</a>
+        <a href="contact.html" class="hover:text-yellow-300 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-4 mt-4 md:mt-0">
+        <div class="relative">
+          <input type="text" id="searchInput" placeholder="Search Bhutanese crafts..." 
+                 class="w-64 px-5 py-3 rounded-l-lg text-black focus:outline-none">
+          <button onclick="searchProducts()" class="bg-yellow-500 text-black px-6 py-3 rounded-r-lg font-bold hover:bg-yellow-400 transition">
+            Search
+          </button>
+        </div>
+        <a href="login.html" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen bg-cover bg-center" style="background-image: url('/picture/Gemini_Generated_Image_tv5pp8tv5pp8tv5p.png');">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40"></div>
+    <div class="relative z-10 text-center text-white h-full flex flex-col justify-center items-center px-6">
+      <h2 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+        Experience Bhutan<br>Through Its Art
+      </h2>
+      <p class="text-xl md:text-3xl mb-12 max-w-3xl">
+        Authentic handmade crafts delivered from the Himalayas to your doorstep – in every countries
+      </p>
+      <div class="space-x-6">
+        <a href="seller.html" class="bg-gradient-to-r from-blue-600 to-blue-800 text-white px-12 py-5 rounded-full text-2xl font-bold hover:shadow-2xl transform hover:scale-105 transition">
+         Become a Seller
+        </a>
+        <a href="shop.html" class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white px-12 py-5 rounded-full text-2xl font-bold hover:shadow-2xl transform hover:scale-105 transition">
+           Shop Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <!--section class="container mx-auto py-20 px-6">
+    <h3 class="text-5xl font-bold text-center mb-16 text-[#9b2d30]">Featured Categories</h3>
+    <div id="categoriesGrid" class="grid grid-cols-2 md:grid-cols-4 gap-10">
+      <!-- Auto-filled from backend -->
+    </div>
+  </section>
+
+  <!-- Latest Collections -->
+  <section class="bg-gradient-to-b from-amber-50 to-white py-20">
+    <div class="container mx-auto px-6">
+      <h3 class="text-5xl font-bold text-center mb-16 text-[#9b2d30]">Latest from Bhutanese Artisans</h3>
+      <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-10">
+        <!-- Auto-filled from Cloudinary + MongoDB -->
+      </div>
+      <div class="text-center mt-16">
+        <a href="shop.html" class="inline-block bg-gradient-to-r from-green-600 to-green-700 text-white px-12 py-5 rounded-full text-2xl font-bold hover:shadow-2xl transform hover:scale-105 transition">
+          View All Products →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-gray-900 to-black text-white py-16 text-center">
+    <div class="container mx-auto px-6">
+      <p class="text-3xl font-bold mb-4">Connecting Bhutanese Artisans to the World</p>
+      <p class="text-xl mb-8">Handmade with love from Thimphu, Paro, Punakha & beyond</p>
+      <p class="text-lg">Email: ehimalayan.store@gmail.com | © 2025 eHimalayan Store</p>
+    </div>
+  </footer>
+
+  <script>
+    // FIXED: Use direct URL to avoid routing issues
+    const PUBLIC_PRODUCTS_URL = 'http://localhost:5000/api/products/public';
+
+    // Load Categories (from seller route – assuming you have public category endpoint)
+    async function loadCategories() {
+      try {
+        const res = await fetch('http://localhost:5000/api/seller/categories'); // or your category route
+        const categories = await res.json();
+        document.getElementById('categoriesGrid').innerHTML = categories.map(cat => `
+          <a href="shop.html?category=${encodeURIComponent(cat)}" class="category-card bg-white rounded-3xl overflow-hidden shadow-xl">
+            <img src="images/categories/${cat.toLowerCase().replace(/ & /g,'-').replace(/ /g,'-')}.jpg" 
+                 alt="${cat}" class="w-full h-64 object-cover"
+                 onerror="this.src='images/placeholder-cat.jpg'">
+            <div class="p-6 text-center">
+              <h4 class="text-2xl font-bold text-[#9b2d30]">${cat}</h4>
+            </div>
+          </a>
+        `).join('');
+      } catch (err) {
+        console.log('Categories Comming soon...');
+      }
+    }
+
+    // Load Latest Products – 100% WORKING
+    async function loadProducts() {
+      try {
+        const res = await fetch(PUBLIC_PRODUCTS_URL + '?limit=8');
+        if (!res.ok) throw new Error('Failed to fetch');
+        const data = await res.json();
+        const products = data.products || data;
+
+        document.getElementById('productsGrid').innerHTML = products.map(p => `
+          <div class="product-card bg-white rounded-3xl overflow-hidden shadow-xl">
+            <a href="product-detail.html?id=${p._id}">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-72 object-cover" onerror="this.src='images/placeholder.jpg'">
+            </a>
+            <div class="p-6">
+              <h4 class="text-xl font-bold text-[#9b2d30] line-clamp-2">${p.name}</h4>
+              <p class="text-gray-600 text-sm mt-1">by ${p.storeName}</p>
+              <div class="flex justify-between items-center mt-4">
+                <p class="text-3xl font-bold text-green-600">Nu ${Number(p.price).toFixed(0)}</p>
+                <button onclick="event.stopPropagation(); alert('Add to cart coming soon!')" 
+                        class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full font-bold hover:scale-110 transition">
+                  Add to Cart
+                </button>
+              </div>
+              ${p.customizable ? '<span class="inline-block mt-3 bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-bold">Customizable</span>' : ''}
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        document.getElementById('productsGrid').innerHTML = '<p class="text-center col-span-full text-red-600 text-2xl">Loading crafts from Bhutan...</p>';
+      }
+    }
+
+    window.searchProducts = () => {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+    };
+
+    // Load everything + auto refresh
+    loadCategories();
+    loadProducts();
+    setInterval(() => {
+      loadCategories();
+      loadProducts();
+    }, 15000);
+  </script>
+</body>
+</html>

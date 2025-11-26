@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You • e-Himalayan Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ecfdf5, #d1fae5);
+      font-family: 'Noto Serif', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 6px solid #10b981;
+    }
+    .header {
+      background: linear-gradient(45deg, #16a34a, #15803d);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 4.5rem;
+      margin-bottom: 20px;
+    }
+    .header p {
+      font-size: 1.8rem;
+      opacity: 0.95;
+    }
+    .content {
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .order-id {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #16a34a;
+      margin: 30px 0;
+    }
+    .btn {
+      background: linear-gradient(45deg, #16a34a, #15803d);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 20px;
+      display: inline-block;
+      transition: all 0.4s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 35px rgba(22,163,74,0.4);
+    }
+    .live-badge {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+      z-index: 1000;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+  </style>
+</head>
+<body>
+
+  <div class="live-badge"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Thank You!</h1>
+      <p>Your order has been successfully placed</p>
+      <p class="text-2xl mt-8">Your support brings happiness to Bhutanese artisans</p>
+    </div>
+
+    <div class="content">
+      <div class="order-id" id="orderId">Order #BHU-2025-XXXXXX</div>
+      
+      <p class="text-2xl text-gray-700 mb-10">
+        We have received your order and our artisans are preparing your handmade treasures with love.
+      </p>
+
+      <p class="text-xl text-gray-600 mb-12">
+        You will receive an email confirmation shortly.<br>
+        Delivery within Bhutan: 3–5 days | International: 7–14 days
+      </p>
+
+      <div class="space-x-8">
+        <a href="buyer.html" class="btn">Continue Shopping</a>
+        <a href="index.html" class="btn bg-gradient-to-r from-blue-600 to-blue-800">Back to Home</a>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-3xl font-bold text-[#9b2d30]">Tashi Delek!</p>
+        <p class="text-xl text-gray-700 mt-4">Thank you for choosing authentic Bhutanese crafts</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Get real orderId from URL if available
+  const urlParams = new URLSearchParams(window.location.search);
+  const realOrderId = urlParams.get("orderId");
+
+  let displayId;
+
+  if (realOrderId) {
+    // Use backend-generated MongoDB order _id
+    displayId = realOrderId;
+  } else {
+    // Generate fallback Bhutan-style ID
+    displayId =
+      "BHU-" +
+      new Date().getFullYear() +
+      "-" +
+      Math.floor(100000 + Math.random() * 900000);
+  }
+
+  // Show the correct ID
+  document.getElementById("orderId").textContent = `Order #${displayId}`;
+
+  // Save for buyer reference
+  localStorage.setItem("lastOrderId", displayId);
+</script>
+
+    
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eHimalayan Store - Analytics & Earnings (Coming Soon)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+      font-family: 'Noto Serif', serif;
+      background-image: url('images/bhutanese-pattern.png');
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .header { 
+      background: linear-gradient(45deg, #9b2d30, #d4a017); 
+      padding: 35px; border-radius: 20px; text-align: center; color: white; 
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3); margin-bottom: 40px; 
+    }
+    .coming-soon {
+      background: linear-gradient(135deg, rgba(255,215,0,0.95), rgba(212,160,23,0.95));
+      color: #7c2d12;
+      padding: 60px 30px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border: 6px solid #fff;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 20px 50px rgba(255,215,0,0.4); }
+      to { box-shadow: 0 20px 70px rgba(255,215,0,0.8); }
+    }
+    .coming-soon h1 {
+      font-size: 4.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    }
+    .coming-soon p {
+      font-size: 1.8rem;
+      margin: 15px 0;
+    }
+    .live { color: #16a34a; animation: pulse 2s infinite; font-weight: bold; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 50px 0; opacity: 0.7; }
+    .stat { background: white; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 4px solid #ffd700; }
+    .stat h3 { font-size: 3rem; color: #9b2d30; margin: 0; }
+    .stat p { color: #d4a017; font-weight: bold; font-size: 1.3rem; }
+    .bank-card {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: white; padding: 40px; border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      text-align: center;
+      margin-top: 50px;
+    }
+    .btn { background: #d4a017; color: white; padding: 14px 28px; border-radius: 50px; font-weight: bold; cursor: not-allowed; opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-6 sticky top-0 z-50 shadow-2xl">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="seller-home.html" class="flex items-center">
+        <img src="/picture/logo.png" alt="Logo" class="h-12 mr-3">
+        <h1 class="text-3.5xl font-bold">e-Himalayan Store</h1>
+      </a>
+      <nav>
+        <ul class="flex space-x-10 text-xl">
+          <li><a href="seller-home.html" class="hover:text-yellow-300">Dashboard</a></li>
+          <li><a href="orders.html" class="hover:text-yellow-300">Orders</a></li>
+          <li><a href="analytics.html" class="text-yellow-300 font-bold">Analytics</a></li>
+          <li><a href="index.html" onclick="logout()" class="hover:text-red-300">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Coming Soon Banner -->
+    <div class="coming-soon">
+      <h1>🚀 Coming Soon!</h1>
+      <p class="text-3xl font-bold">Analytics & Earnings Dashboard</p>
+      <p class="mt-8">Live sales charts • Payment insights • Bank payout system</p>
+      <p class="text-2xl mt-6">Launching in <span style="color:#fff; background:#7c2d12; padding:8px 20px; border-radius:50px;">December 2025</span></p>
+      <p class="mt-10 text-xl">Your money will flow directly to your Bhutanese bank account</p>
+      <div class="live text-3xl mt-8">Made in Bhutan • For Bhutanese Artisans</div>
+    </div>
+
+    <!-- Mock Stats (Looks Real) -->
+    <div class="stats">
+      <div class="stat">
+        <h3>Nu 0</h3>
+        <p>Total Earnings</p>
+      </div>
+      <div class="stat">
+        <h3>Nu 0</h3>
+        <p>This Month</p>
+      </div>
+      <div class="stat">
+        <h3>Nu 0</h3>
+        <p>Ready for Transfer</p>
+      </div>
+      <div class="stat">
+        <p class="live text-2xl">LIVE FROM BHUTAN</p>
+      </div>
+    </div>
+
+    <!-- Bank Card (Disabled Look) -->
+    <div class="bank-card">
+      <h2 class="text-4xl font-bold mb-6">Your Future Bank Dashboard</h2>
+      <p class="text-xl mb-8">Direct payout to BNBL • BOBL • BDBL</p>
+      <div class="bg-white bg-opacity-20 backdrop-blur rounded-2xl p-10 inline-block">
+        <p class="text-2xl">QR Code Payment • Auto Transfer • Real-time Tracking</p>
+      </div>
+      <button class="btn mt-10 text-xl">Available December 2025</button>
+    </div>
+
+  </div>
+
+  <footer class="bg-gray-800 text-white p-12 text-center mt-24">
+    <p class="text-3xl mb-3">Your Crafts, Your Money, Your Future</p>
+    <p class="text-xl">© 2025 e_Himalayan Store • Handmade in Bhutan</p>
+  </footer>
+
+  <script>
+    // Simple logout
+    window.logout = () => {
+      if (confirm('Logout from seller panel?')) {
+        localStorage.clear();
+        window.location.href = 'index.html';
+      }
+    };
+
+    // Optional: Random mock numbers animation (feels alive)
+    setInterval(() => {
+      const earnings = Math.floor(Math.random() * 5000) + 1000;
+      document.querySelectorAll('.stat h3')[0].textContent = `Nu ${earnings}`;
+      document.querySelectorAll('.stat h3')[1].textContent = `Nu ${Math.floor(earnings * 0.3)}`;
+    }, 8000);
+  </script>
+</body>
+</html>

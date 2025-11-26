@@ -1,0 +1,143 @@
+/* Custom styles for e_Himalayan Store */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+header, footer {
+    width: 100%;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+header .fa-search {
+    pointer-events: none;
+}
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section .absolute {
+    z-index: 0;
+}
+
+.hero-section .relative {
+    z-index: 10;
+}
+
+.category-card img,
+.product-card img {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover img,
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card button {
+    transition: background-color 0.3s ease;
+}
+
+/* Form Styles */
+section form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+section input,
+section textarea {
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+}
+
+section button {
+    transition: background-color 0.3s ease;
+}
+
+/* About Page Styles */
+.bg-blue-600 {
+    background-color: #2563eb; /* Matches homepage header */
+}
+
+.bg-gray-200 {
+    background-color: #e5e7eb; /* Light gray for mission section */
+}
+
+.bg-gray-800 {
+    background-color: #1f2937; /* Matches homepage footer */
+}
+
+section .max-w-2xl, section .max-w-5xl, section .max-w-4xl, section .max-w-lg {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Contact Page Styles */
+.bg-green-50 {
+    background-color: #ecfdf5; /* Soft light green background */
+}
+
+section form button {
+    background-color: #9333ea; /* Purple for Send Message */
+}
+
+section form button:hover {
+    background-color: #7e22ce; /* Darker purple on hover */
+}
+
+section a.bg-orange-500 {
+    background-color: #f97316; /* Orange for Visit FAQ */
+}
+
+section a.bg-orange-500:hover {
+    background-color: #ea580c; /* Darker orange on hover */
+}
+
+.fas {
+    color: #6b7280; /* Gray icons for contact info */
+}
+
+/* Subscription Page Styles */
+.text-magenta-600 {
+    color: #d81b60; /* Magenta theme */
+}
+
+.bg-magenta-600 {
+    background-color: #d81b60; /* Magenta button background */
+}
+
+.bg-magenta-700 {
+    background-color: #b91c5c; /* Darker magenta on hover */
+}
+
+section .transition-shadow {
+    transition: box-shadow 0.3s ease;
+}
+
+@media (max-width: 640px) {
+    section .max-w-md,
+    section .max-w-2xl,
+    section .max-w-5xl,
+    section .max-w-4xl,
+    section .max-w-lg {
+        max-width: 100%;
+        margin: 0 1rem;
+    }
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    header .flex.items-center.space-x-4 {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

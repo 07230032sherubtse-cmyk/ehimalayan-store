@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Himalayan Store - Your Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body {
+      font-family: 'Noto Serif', serif;
+      background: linear-gradient(to bottom, #fff5e6, #f7e1b5);
+      background-image: url('images/bhutanese-pattern.png');
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(45deg, #9b2d30, #d4a017);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .cart-item {
+      background: white;
+      border: 4px solid #d4a017;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: all 0.4s;
+    }
+    .cart-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .cart-item img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid #9b2d30;
+    }
+    .action-btn {
+      background: #1f2937;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .action-btn:hover {
+      background: #d4a017;
+      transform: scale(1.08);
+    }
+    .checkout-btn {
+      background: linear-gradient(45deg, #9b2d30, #c2410c);
+      color: white;
+      padding: 20px 50px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 50px;
+      display: block;
+      text-align: center;
+      margin: 40px auto 0;
+      width: fit-content;
+      box-shadow: 0 15px 35px rgba(155,45,48,0.4);
+      transition: all 0.4s;
+    }
+    .checkout-btn:hover {
+      background: linear-gradient(45deg, #d4a017, #ca8a04);
+      transform: scale(1.1);
+    }
+    .summary-box {
+      background: white;
+      border: 5px solid #9b2d30;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    .custom-tag {
+      background: #d4a017;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #16a34a;
+      color: white;
+      padding: 20px 40px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      z-index: 9999;
+      box-shadow: 0 10px 30px rgba(22,163,74,0.5);
+      opacity: 0;
+      transform: translateY(100px);
+      transition: all 0.5s;
+    }
+    .notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .live-badge {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #dc2626;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      z-index: 9999;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    @media (max-width: 768px) {
+      .cart-item { flex-direction: column; text-align: center; }
+      .cart-item img { width: 120px; height: 120px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body class="pb-20">
+
+  <div class="live-badge">LIVE FROM BHUTAN</div>
+  <div id="notification" class="notification">Item updated!</div>
+
+  <!-- HEADER -->
+  <header class="sticky-header text-white">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="/picture/logo.png" alt="Logo" class="h-14">
+        <h1 class="text-3xl font-bold">e-Himalayan Store</h1>
+      </a>
+      <nav class="flex items-center gap-8 text-xl">
+        <a href="buyer.html" class="hover:text-yellow-300">Shop</a>
+        <a href="cart.html" class="text-yellow-300 font-bold">
+          Cart <span id="cartBadge" class="bg-red-600 text-white rounded-full px-3 py-1 text-sm ml-2">0</span>
+        </a>
+        <button onclick="logout()" class="bg-red-700 px-8 py-3 rounded-full hover:bg-red-800 font-bold">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-6 mt-10">
+    <h2 class="text-5xl font-bold text-center text-[#9b2d30] mb-12">Your Sacred Cart</h2>
+
+    <div id="cartItems" class="space-y-10"></div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box mt-12">
+      <h3 class="text-3xl font-bold text-[#9b2d30] mb-6 text-center">Order Summary</h3>
+      <div class="space-y-4 text-xl">
+        <p class="flex justify-between"><span>Subtotal:</span> <span id="subtotal">Nu 0.00</span></p>
+        <p class="flex justify-between"><span>Tax (5%):</span> <span id="tax">Nu 0.00</span></p>
+        <p class="flex justify-between"><span>Shipping:</span> <span id="shipping">Nu 150.00</span></p>
+        <p class="flex justify-between text-3xl font-bold text-[#9b2d30] pt-6 border-t-4 border-dashed border-[#d4a017]">
+          <span>Total:</span> <span id="total">Nu 0.00</span>
+        </p>
+      </div>
+      <button onclick="goToPayment()" class="checkout-btn mt-8">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZATION MODAL -->
+  <div id="customizeModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-3xl border-4 border-[#9b2d30] p-10 max-w-lg w-full mx-4 shadow-2xl">
+      <h2 class="text-4xl font-bold text-center text-[#9b2d30] mb-8">Customize Your Craft</h2>
+      
+      <label class="block text-xl font-bold text-[#9b2d30] mb-3">Size</label>
+      <select id="customSize" class="w-full p-4 border-2 border-[#d4a017] rounded-xl text-lg mb-6">
+        <option>Small</option><option>Medium</option><option>Large</option><option>One Size</option>
+      </select>
+
+      <label class="block text-xl font-bold text-[#9b2d30] mb-3">Material</label>
+      <select id="customMaterial" class="w-full p-4 border-2 border-[#d4a017] rounded-xl text-lg mb-6">
+        <option value="standard">Standard</option>
+        <option value="premium">Premium (+Nu 200)</option>
+        <option value="luxury">Luxury (+Nu 500)</option>
+      </select>
+
+      <label class="block text-xl font-bold text-[#9b2d30] mb-3">Special Request</label>
+      <textarea id="customNote" placeholder="e.g., Add my name, Make it larger, Use gold thread..." 
+        class="w-full p-4 border-2 border-[#d4a017] rounded-xl text-lg h-32 mb-8"></textarea>
+
+      <div class="flex gap-4">
+        <button onclick="saveCustomization()" class="flex-1 bg-[#9b2d30] text-white font-bold py-5 rounded-full hover:bg-[#7c1f22] transition text-xl">
+          Save Customization
+        </button>
+        <button onclick="closeCustomizeModal()" class="flex-1 bg-gray-600 text-white font-bold py-5 rounded-full hover:bg-gray-700 transition text-xl">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('buyerCart') || '[]');
+    let currentItemId = null;
+
+    const el = {
+      items: document.getElementById('cartItems'),
+      subtotal: document.getElementById('subtotal'),
+      tax: document.getElementById('tax'),
+      shipping: document.getElementById('shipping'),
+      total: document.getElementById('total'),
+      badge: document.getElementById('cartBadge'),
+      modal: document.getElementById('customizeModal'),
+      notif: document.getElementById('notification')
+    };
+
+    const showNotif = (msg) => {
+      el.notif.textContent = msg;
+      el.notif.classList.add('show');
+      setTimeout(() => el.notif.classList.remove('show'), 3000);
+    };
+
+    const renderCart = () => {
+      if (cart.length === 0) {
+        el.items.innerHTML = `<div class="text-center py-20"><p class="text-4xl text-gray-600">Your cart is empty</p><a href="buyer.html" class="text-2xl text-[#9b2d30] underline mt-6 inline-block">Continue Shopping →</a></div>`;
+        updateSummary(0);
+        el.badge.textContent = '0';
+        return;
+      }
+
+      el.items.innerHTML = cart.map(item => {
+        const isCustom = item.customization || item.size || item.material !== 'standard';
+        return `
+          <div class="cart-item flex gap-8 p-8">
+            <img src="${item.image}" alt="${item.name}" class="rounded-2xl">
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-[#9b2d30]">
+                ${item.name}
+                ${isCustom ? '<span class="custom-tag ml-3">Customized</span>' : ''}
+              </h3>
+              <p class="text-gray-600 mt-2">Nu ${item.price.toFixed(2)} each</p>
+
+              <div class="my-6 flex items-center gap-6">
+                <span class="font-bold">Quantity:</span>
+                <input type="number" min="1" value="${item.quantity}" 
+                  onchange="updateQty('${item.id}', this.value)"
+                  class="w-24 px-4 py-3 border-2 border-[#d4a017] rounded-xl text-center text-xl">
+              </div>
+
+              ${item.size ? `<p><strong>Size:</strong> ${item.size}</p>` : ''}
+              ${item.material && item.material !== 'standard' ? `<p><strong>Material:</strong> ${item.material}</p>` : ''}
+              ${item.customization ? `<p><strong>Note:</strong> ${item.customization}</p>` : ''}
+
+              <p class="text-2xl font-bold text-[#d4a017] mt-6">Total: Nu ${(item.price * item.quantity).toFixed(2)}</p>
+
+              <div class="mt-6 flex gap-4">
+                <button onclick="openCustomize('${item.id}')" class="action-btn">Customize</button>
+                <button onclick="removeItem('${item.id}')" class="action-btn bg-red-600 hover:bg-red-700">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      const tax = subtotal * 0.05;
+      const shipping = subtotal > 0 ? 150 : 0;
+      const total = subtotal + tax + shipping;
+
+      updateSummary(subtotal, tax, shipping, total);
+      el.badge.textContent = cart.reduce((s, i) => s + i.quantity, 0);
+    };
+
+    const updateSummary = (sub, tax, ship, tot) => {
+      el.subtotal.textContent = `Nu ${sub.toFixed(2)}`;
+      el.tax.textContent = `Nu ${tax.toFixed(2)}`;
+      el.shipping.textContent = `Nu ${ship.toFixed(2)}`;
+      el.total.textContent = `Nu ${tot.toFixed(2)}`;
+    };
+
+    window.updateQty = (id, qty) => {
+      qty = parseInt(qty) || 1;
+      cart = cart.map(i => i.id === id ? { ...i, quantity: qty } : i);
+      localStorage.setItem('buyerCart', JSON.stringify(cart));
+      renderCart();
+    };
+
+    window.removeItem = (id) => {
+      if (confirm('Remove this item?')) {
+        cart = cart.filter(i => i.id !== id);
+        localStorage.setItem('buyerCart', JSON.stringify(cart));
+        renderCart();
+        showNotif('Item removed');
+      }
+    };
+
+    window.openCustomize = (id) => {
+      currentItemId = id;
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        document.getElementById('customSize').value = item.size || 'One Size';
+        document.getElementById('customMaterial').value = item.material || 'standard';
+        document.getElementById('customNote').value = item.customization || '';
+      }
+      el.modal.classList.remove('hidden');
+    };
+
+    window.saveCustomization = () => {
+      const item = cart.find(i => i.id === currentItemId);
+      if (item) {
+        item.size = document.getElementById('customSize').value;
+        item.material = document.getElementById('customMaterial').value;
+        item.customization = document.getElementById('customNote').value.trim();
+        localStorage.setItem('buyerCart', JSON.stringify(cart));
+        renderCart();
+        showNotif('Customization saved!');
+      }
+      closeCustomizeModal();
+    };
+
+    window.closeCustomizeModal = () => {
+      el.modal.classList.add('hidden');
+    };
+
+    // GO TO PAYMENT WITH CART DATA
+    window.goToPayment = () => {
+      localStorage.setItem('checkoutCart', JSON.stringify(cart));
+      window.location.href = 'pay.html';
+    };
+
+    window.logout = () => {
+      if (confirm('Logout?')) {
+        localStorage.removeItem('buyerCart');
+        window.location.href = 'index.html';
+      }
+    };
+
+    // INIT
+    renderCart();
+  </script>
+</body>
+</html>

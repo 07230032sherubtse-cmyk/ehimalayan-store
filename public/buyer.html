@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Himalayan Store - Shop All Crafts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/picture/logo.png">
+  <style>
+    body { 
+      font-family: 'Noto Serif', serif; 
+      background: linear-gradient(to bottom, #fef3c7, #fde68a);
+      background-image: url('picture/1.png');
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      transition: all 0.4s;
+    }
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .btn-cart {
+      background: linear-gradient(to right, #16a34a, #15803d);
+      color: white;
+      font-weight: bold;
+      padding: 16px;
+      border-radius: 9999px;
+      transition: all 0.3s;
+    }
+    .btn-cart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(22,163,74,0.4);
+    }
+    .live-badge {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: #dc2626;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-weight: bold;
+      z-index: 50;
+      animation: pulse 2s infinite;
+    }
+    .notification {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: #16a34a;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 9999px;
+      font-weight: bold;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.4s;
+    }
+    .notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    /* POP-UP MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: #9b2d30;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="pb-20">
+
+  <div class="live-badge"></div>
+  <div id="notification" class="notification">Added to Cart!</div>
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-red-800 to-amber-600 text-white sticky top-0 z-40 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="/picture/logo.png" alt="Logo" class="h-14">
+        <h1 class="text-3xl font-bold">e-Himalayan Store</h1>
+      </a>
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="hover:text-yellow-300 text-xl">Home</a>
+        <a href="cart.html" class="hover:text-yellow-300 text-xl relative">
+          Cart 
+          <span id="cartBadge" class="absolute -top-3 -right-5 bg-red-600 text-white text-xs rounded-full w-8 h-8 flex items-center justify-center font-bold">0</span>
+        </a>
+        <button onclick="logout()" class="bg-red-700 px-8 py-3 rounded-full hover:bg-red-800 font-bold text-lg">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="text-center py-20 bg-white/90">
+    <h2 class="text-6xl font-bold text-amber-700 mb-4">Shop Bhutan’s Finest Handicrafts</h2>
+    <p class="text-3xl text-gray-700">Direct from artisans in Thimphu, Paro, Punakha & beyond</p>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <div class="bg-white p-8 rounded-3xl shadow-2xl border-4 border-amber-500">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <input type="text" id="searchInput" placeholder="Search crafts..." class="px-6 py-4 border-2 border-amber-600 rounded-xl focus:border-green-600 focus:outline-none text-lg">
+
+        <div class="flex items-center gap-4 bg-amber-50 px-6 py-4 rounded-full border-2 border-amber-600">
+          <input type="checkbox" id="customizationFilter" class="w-6 h-6">
+          <label for="customizationFilter" class="font-bold text-amber-800 cursor-pointer">Custom Orders Only</label>
+        </div>
+
+        <select id="categoryFilter" class="px-6 py-4 border-2 border-amber-600 rounded-xl text-lg">
+          <option value="">All Categories</option>
+          <option>Handicrafts</option><option>Textiles</option><option>Jewelry</option>
+          <option>Thangka</option><option>Statues</option><option>Singing Bowls</option>
+          <option>Prayer Flags</option><option>Traditional Clothing</option>
+        </select>
+
+        <select id="priceFilter" class="px-6 py-4 border-2 border-amber-600 rounded-xl text-lg">
+          <option value="">All Prices</option>
+          <option value="0-500">Under Nu 500</option>
+          <option value="500-2000">Nu 500 - 2000</option>
+          <option value="2000-5000">Nu 2000 - 5000</option>
+          <option value="5000+">Above Nu 5000</option>
+        </select>
+
+        <button onclick="applyFilters()" class="bg-amber-700 text-white font-bold text-xl px-8 py-4 rounded-full hover:bg-amber-800">
+          Filter
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section class="max-w-7xl mx-auto px-6">
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Products will load here -->
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="modal">
+    <div class="modal-content relative">
+      <span class="close-modal" onclick="closeModal()">×</span>
+      <div class="p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <img id="modalImage" class="w-full rounded-2xl shadow-xl">
+            <div class="flex gap-4 mt-6">
+              <img id="thumb1" class="w-20 h-20 object-cover rounded-xl border-4 border-amber-500 cursor-pointer" onclick="changeImage(this.src)">
+              <img id="thumb2" class="w-20 h-20 object-cover rounded-xl border-4 border-amber-500 cursor-pointer" onclick="changeImage(this.src)">
+              <img id="thumb3" class="w-20 h-20 object-cover rounded-xl border-4 border-amber-500 cursor-pointer" onclick="changeImage(this.src)">
+            </div>
+          </div>
+          <div>
+            <h2 id="modalName" class="text-4xl font-bold text-amber-700 mb-4"></h2>
+            <p id="modalStore" class="text-xl text-gray-600 mb-4"></p>
+            <p id="modalDesc" class="text-lg text-gray-700 mb-6"></p>
+            <p class="text-4xl font-bold text-green-600 mb-4" id="modalPrice"></p>
+            <p class="text-xl mb-6" id="modalStock"></p>
+            <p class="text-xl mb-6" id="modalCustom"></p>
+            <button onclick="addToCartFromModal()" class="btn-cart w-full py-5 text-2xl">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api/products/public';
+    let allProducts = [];
+    let cart = JSON.parse(localStorage.getItem('buyerCart') || '[]');
+    let currentProduct = null;
+
+    const updateCartBadge = () => {
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartBadge').textContent = total;
+    };
+
+    const showNotification = (msg) => {
+      const notif = document.getElementById('notification');
+      notif.textContent = msg;
+      notif.classList.add('show');
+      setTimeout(() => notif.classList.remove('show'), 2500);
+    };
+
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch(API_BASE);
+        const data = await res.json();
+        allProducts = data.products || data;
+        renderProducts();
+      } catch (err) {
+        document.getElementById('productsGrid').innerHTML = 
+          `<p class="col-span-full text-center text-3xl font-bold text-red-600">Connecting to Bhutan artisans... Please wait</p>`;
+      }
+    };
+
+    const renderProducts = () => {
+      const filtered = applyFiltersLogic();
+      const grid = document.getElementById('productsGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-2xl text-gray-600">No products found. Try different filters!</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card cursor-pointer" onclick="openModal('${p._id}')">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-80 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-amber-700">${p.name}</h3>
+            <p class="text-gray-600 text-sm">by ${p.storeName || 'Artisan'}</p>
+            <p class="text-gray-700 mt-3 line-clamp-2">${p.description || 'Handmade in Bhutan'}</p>
+            
+            <div class="mt-6 flex justify-between items-center">
+              <span class="text-3xl font-bold text-green-600">Nu ${Number(p.price).toFixed(0)}</span>
+              ${p.stockQuantity > 0 
+                ? `<span class="text-green-600 font-bold">${p.stockQuantity} left</span>`
+                : `<span class="text-red-600 font-bold"></span>`
+              }
+            </div>
+
+            ${p.customizable ? `<span class="inline-block bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold mt-3">Customizable</span>` : ''}
+
+            <!-- FIXED: SAVE sellerId IN CART -->
+            <button onclick="event.stopPropagation(); addToCart('${p._id}', '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.seller || p.sellerId || ''}')" 
+              class="btn-cart w-full mt-6 ${p.stockQuantity <= 0 ? 'opacity-50 cursor-not-allowed' : ''}"
+              ${p.stockQuantity <= 0 ? 'disabled' : ''}>
+              ${p.stockQuantity > 0 ? 'Add to Cart' : 'Add to Cart'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    // FIXED: SAVE sellerId IN CART
+    window.addToCart = (id, name, price, image, sellerId) => {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, name, price, image, sellerId, quantity: 1 });
+      }
+
+      localStorage.setItem('buyerCart', JSON.stringify(cart));
+      updateCartBadge();
+      showNotification('Added to cart!');
+    };
+
+    // POP-UP DETAIL
+    window.openModal = (id) => {
+      const product = allProducts.find(p => p._id === id);
+      if (!product) return;
+
+      currentProduct = product;
+
+      document.getElementById('modalImage').src = product.image;
+      document.getElementById('modalName').textContent = product.name;
+      document.getElementById('modalStore').textContent = `by ${product.storeName || 'Artisan'}`;
+      document.getElementById('modalDesc').textContent = product.description || 'Handcrafted with love in Bhutan';
+      document.getElementById('modalPrice').textContent = `Nu ${Number(product.price).toFixed(0)}`;
+      document.getElementById('modalStock').textContent = product.stockQuantity > 0 ? `${product.stockQuantity} in stock` : 'Out of stock';
+      document.getElementById('modalCustom').textContent = product.customizable ? 'Customizable item' : '';
+      document.getElementById('modalCustom').className = product.customizable ? 'text-purple-600 font-bold text-xl' : 'hidden';
+
+      // Thumbnails
+      const thumbs = [product.image, ...(product.thumbnails || [])].slice(0, 3);
+      document.getElementById('thumb1').src = thumbs[0] || 'images/placeholder.jpg';
+      document.getElementById('thumb2').src = thumbs[1] || 'images/placeholder.jpg';
+      document.getElementById('thumb3').src = thumbs[2] || 'images/placeholder.jpg';
+
+      document.getElementById('productModal').classList.add('active');
+    };
+
+    window.changeImage = (src) => {
+      document.getElementById('modalImage').src = src;
+    };
+
+    window.closeModal = () => {
+      document.getElementById('productModal').classList.remove('active');
+    };
+
+    window.addToCartFromModal = () => {
+      if (!currentProduct) return;
+      addToCart(currentProduct._id, currentProduct.name, currentProduct.price, currentProduct.image, currentProduct.seller || currentProduct.sellerId);
+      closeModal();
+    };
+
+    const applyFiltersLogic = () => {
+      let filtered = allProducts;
+
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      if (search) filtered = filtered.filter(p => 
+        (p.name?.toLowerCase().includes(search) || 
+         p.description?.toLowerCase().includes(search) ||
+         p.storeName?.toLowerCase().includes(search))
+      );
+
+      const category = document.getElementById('categoryFilter').value;
+      if (category) filtered = filtered.filter(p => p.category === category);
+
+      const priceRange = document.getElementById('priceFilter').value;
+      if (priceRange) {
+        const [min, max] = priceRange === '5000+' ? [5000, Infinity] : priceRange.split('-').map(Number);
+        filtered = filtered.filter(p => p.price >= min && (max ? p.price <= max : true));
+      }
+
+      if (document.getElementById('customizationFilter').checked) {
+        filtered = filtered.filter(p => p.customizable);
+      }
+
+      return filtered;
+    };
+
+    window.applyFilters = () => renderProducts();
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+      clearTimeout(window.searchTimeout);
+      window.searchTimeout = setTimeout(renderProducts, 400);
+    });
+
+    window.logout = () => {
+      if (confirm('Logout?')) {
+        localStorage.removeItem('buyerCart');
+        window.location.href = 'index.html';
+      }
+    };
+
+    // Load everything
+    window.onload = () => {
+      updateCartBadge();
+      fetchProducts();
+    };
+  </script>
+</body>
+</html>

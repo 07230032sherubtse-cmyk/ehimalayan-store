@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Himalayan Store - About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+     
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center">
+                    <img src="/picture/logo.png" alt="e-Himalayan Store Logo" class="h-12 mr-3">
+                    <h1 class="text-2xl font-bold">e-Himalayan Store</h1>
+                </a>
+            </div>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="index.html" class="hover:underline" data-key="home">Home</a></li>
+                    <li><a href="rules.html" class="hover:underline" data-key="rules">Rules</a></li>
+                    
+                    <li><a href="about.html" class="hover:underline" data-key="aboutUs">About Us</a></li>
+                    <li><a href="contact.html" class="hover:underline" data-key="contactUs">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="p-2 rounded-l w-64 text-black">
+                    <span class="absolute right-2 top-2 text-gray-500"><i class="fas fa-search"></i></span>
+                </div>
+                <a href="login.html" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200" data-key="login">Login</a>
+                <a href="index.html" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600" data-key="signup">Signup</a>
+                <select id="language-selector" class="bg-white text-black p-2 rounded">
+                    <option value="en">English</option>
+                    <option value="dz">Dzongkha</option>
+                    <option value="hi">Hindi</option>
+                    <option value="zh">Mandarin</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="container mx-auto py-12 text-center">
+        <h2 class="text-3xl font-bold mb-4" data-key="aboutTitle">About e_Himalayan Store</h2>
+        <p class="text-lg max-w-2xl mx-auto" data-key="aboutMission">We connect the world to Bhutanese craftsmanship by promoting sustainable trade, cultural heritage, and community empowerment. Explore our unique collection of handcrafted treasures.</p>
+    </section>
+
+    <!-- Mission and Values Section -->
+    <section class="bg-gray-200 py-12">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6" data-key="missionTitle">Our Mission & Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2" data-key="ethicalSourcing">Ethical Sourcing</h3>
+                    <p data-key="ethicalDesc">We ensure fair trade practices to support local artisans.</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2" data-key="culturalHeritage">Cultural Heritage</h3>
+                    <p data-key="culturalDesc">Preserving Bhutanese traditions through every craft.</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2" data-key="sustainability">Sustainability</h3>
+                    <p data-key="sustainDesc">Using eco-friendly materials for a greener future.</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2" data-key="communityEmpowerment">Community Empowerment</h3>
+                    <p data-key="empowerDesc">Empowering communities with every purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="container mx-auto py-12 text-center">
+        <h2 class="text-3xl font-bold mb-6" data-key="teamTitle">Our Team</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div class="p-4 bg-white rounded-lg shadow">
+                <img src="picture/z1.png" alt="Dawa Zam" class="w-32 h-32 mx-auto rounded-full mb-2">
+                <h3 class="text-xl font-semibold" data-key="team1Name">"Dawa Zam"</h3>
+                <p class="text-gray-600" data-key="team1Role">Founder & CEO</p>
+            </div>
+            <div class="p-4 bg-white rounded-lg shadow">
+                <img src="picture/z.png" alt="Kencho Wangdi" class="w-32 h-32 mx-auto rounded-full mb-2">
+                <h3 class="text-xl font-semibold" data-key="team2Name">"Kencho"</h3>
+                <p class="text-gray-600" data-key="team2Role">Creative Director</p>
+            </div>
+            <div class="p-4 bg-white rounded-lg shadow">
+                <img src="images/team3.jpg" alt="Kezang Dorji" class="w-32 h-32 mx-auto rounded-full mb-2">
+                <h3 class="text-xl font-semibold" data-key="team3Name">"Kezang Dorji"</h3>
+                <p class="text-gray-600" data-key="team3Role">Operations Manager</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-4 text-center">
+        <p class="mb-2" data-key="footerTagline">Connecting the world with Bhutanese Culture and craft</p>
+        <p class="mb-2">Email: ehimalayan.store@gmail.com</p>
+        <p>&copy; 2025 e_Himalayan Store. All rights reserved.</p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
