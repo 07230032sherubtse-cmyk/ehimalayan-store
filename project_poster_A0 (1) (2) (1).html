@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pangthang–Ritsangdung Farm Road Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1A2744;--navy2:#243357;--gold:#C9A84C;--gold2:#E8D49A;--goldpale:#F7F0DC;
+  --teal:#1D9E75;--red:#D85A30;--blue:#378ADD;--text:#1C1C1C;--muted:#666;
+  --light:#F4F1EA;--white:#fff;--border:#D6C89A;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text);width:1060px;margin:0 auto;font-size:12px;line-height:1.4}
+
+/* HEADER */
+.hdr{background:var(--navy);padding:26px 36px 18px;position:relative}
+.hdr-badge{display:flex;justify-content:space-between;margin-bottom:10px}
+.badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:2px}
+.badge-gold{background:var(--gold);color:var(--navy)}
+.badge-outline{background:rgba(255,255,255,.1);color:var(--gold2);border:1px solid rgba(201,168,76,.3)}
+.hdr h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hdr h1 span{color:var(--gold)}
+.hdr-sub{color:rgba(255,255,255,.55);font-size:11px}
+.hdr-meta{margin-top:12px;display:flex;gap:28px;padding-top:10px;border-top:1px solid rgba(201,168,76,.2)}
+.mi{display:flex;flex-direction:column;gap:1px}
+.ml{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.mv{font-size:11px;color:rgba(255,255,255,.9);font-weight:500}
+
+/* PHOTO STRIP */
+.photos{display:grid;grid-template-columns:repeat(5,1fr);height:150px;overflow:hidden}
+.photos img{width:100%;height:150px;object-fit:cover;filter:saturate(.85)}
+
+/* BODY */
+.body{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--light)}
+.col{padding:14px 13px;display:flex;flex-direction:column;gap:12px}
+.col:not(:last-child){border-right:1px solid var(--border)}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:7px;padding:7px 12px}
+.ch-navy{background:var(--navy);color:#fff}
+.ch-gold{background:var(--gold);color:var(--navy)}
+.ch-teal{background:var(--teal);color:#fff}
+.ch-red{background:var(--red);color:#fff}
+.ch-blue{background:var(--blue);color:#fff}
+.ch span{font-family:'Playfair Display',serif;font-size:12px;font-weight:700}
+.cb{padding:10px 12px}
+
+/* STAT GRID */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.stat{background:var(--goldpale);border:1px solid var(--border);border-radius:3px;padding:8px 10px;text-align:center}
+.sn{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);line-height:1}
+.sl{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.7px}
+
+/* SECTION LABEL */
+.sec-num{display:inline-block;background:var(--gold);color:var(--navy);font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:2px;margin-bottom:6px}
+
+/* PROGRESS */
+.prog{margin:3px 0 6px}
+.prog-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.prog-lbl{font-size:10px;color:var(--text);width:130px;flex-shrink:0}
+.prog-track{flex:1;height:7px;background:#E5E0D5;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px}
+.fill-g{background:var(--teal)}
+.fill-a{background:var(--red)}
+.prog-pct{font-size:9.5px;color:var(--muted);width:30px;text-align:right}
+
+/* RISK TABLE */
+.rtable{width:100%;border-collapse:collapse;font-size:10px}
+.rtable th{background:var(--navy2);color:var(--gold2);padding:5px 6px;text-align:left;font-size:9px;font-weight:600;letter-spacing:.4px}
+.rtable td{padding:4px 6px;border-bottom:1px solid #EEE;vertical-align:middle}
+.rtable tr:last-child td{border-bottom:none}
+.rtable tr:nth-child(even) td{background:#F9F7F1}
+.pill{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:700}
+.pill-r{background:#FCDADA;color:#7B1A1A}
+.pill-a{background:#FFF3CD;color:#7A5C00}
+.pill-g{background:#D4EDDA;color:#1A5C30}
+.pill-vr{background:#C82333;color:#fff}
+
+/* STAKEHOLDER GRID */
+.shgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shcard{border:1px solid var(--border);border-radius:3px;padding:7px 9px;background:var(--goldpale)}
+.shn{font-weight:700;font-size:10.5px;color:var(--navy)}
+.shr{font-size:9.5px;color:var(--muted)}
+.shpills{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap}
+
+/* PHASE CIRCLES */
+.phases{display:flex;flex-direction:column;gap:0}
+.phase{display:flex;align-items:flex-start;gap:10px;padding:6px 0;position:relative}
+.phase:not(:last-child)::after{content:'';position:absolute;left:10px;top:26px;bottom:0;width:1.5px;background:var(--border)}
+.pnum{width:21px;height:21px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.ptitle{font-weight:700;font-size:11px;color:var(--navy)}
+.pdesc{font-size:10px;color:var(--muted);margin-top:1px}
+
+/* GANTT */
+.gantt-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.gl{width:110px;flex-shrink:0;font-size:9.5px;color:var(--text)}
+.gtrack{flex:1;height:10px;background:#E8E3D8;border-radius:2px;position:relative}
+.gbar{height:100%;border-radius:2px;position:absolute}
+.gpct{font-size:9px;color:var(--muted);width:26px;text-align:right}
+
+/* WBS */
+.wbs-item{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.wdot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;flex-shrink:0;color:#fff}
+.wsub{margin-left:25px;font-size:9.5px;color:var(--muted);margin-top:-3px;margin-bottom:4px}
+
+/* RESULT CARD */
+.rcard{background:var(--goldpale);border-left:3px solid var(--gold);padding:7px 10px;border-radius:0 3px 3px 0;margin-bottom:6px;font-size:10.5px}
+.rcard strong{display:block;font-size:11px;color:var(--navy);margin-bottom:2px}
+
+/* CONCLUSION BOX */
+.concl{background:var(--navy);color:#fff;padding:11px 13px;border-radius:3px;font-size:11px;line-height:1.5}
+.concl strong{color:var(--gold)}
+
+/* ICON SVG */
+.ico{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,.55);padding:10px 36px;display:flex;justify-content:space-between;align-items:center;font-size:9.5px;border-top:3px solid var(--gold)}
+.footer strong{color:var(--gold);font-size:10px}
+
+/* KPI HEALTH */
+.health-ring{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ring-label{font-size:11px;color:var(--muted)}
+.ring-pct{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--teal)}
+
+/* COMM PLAN */
+.comm-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #EEE;font-size:10.5px}
+.comm-row:last-child{border-bottom:none}
+.comm-icon{width:22px;height:22px;border-radius:3px;background:var(--goldpale);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.comm-lbl{font-weight:600;color:var(--navy);width:110px}
+.comm-detail{font-size:9.5px;color:var(--muted)}
+
+/* SMALL DIVIDER */
+.dv{height:1px;background:var(--border);margin:7px 0}
+
+/* DELIVERABLES */
+.del-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.del-item{display:flex;align-items:center;gap:6px;font-size:10.5px}
+.del-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-badge">
+    <span class="badge badge-gold">Sherubtse College · DCPM – CRD304</span>
+    <span class="badge badge-outline">Industry Capstone · 2026</span>
+  </div>
+  <h1>Enhancing <span>Pangthang–Ritsangdung Farm Road</span><br>Using Project Management Tools</h1>
+  <div class="hdr-sub">GSB Road Improvement · Kanglung Gewog, Trashigang Dzongkhag, Bhutan </div>
+  <div class="hdr-meta">
+    <div class="mi"><span class="ml">Team</span><span class="mv">Kezang Dorji · Chimi Wangmo · Dinesh Limbu · Karma Sherub · Ugyen Peljor</span></div>
+    <div class="mi"><span class="ml">Supervisors</span><span class="mv">Yeshey Wangmo · Sonam Zangpo</span></div>
+    <div class="mi"><span class="ml">Contract Value</span><span class="mv">Nu. 16,895,760.50</span></div>
+    <div class="mi"><span class="ml">Duration</span><span class="mv">Feb – Sep 2026</span></div>
+  </div>
+</div>
+
+<!-- PHOTO STRIP -->
+<div class="photos">
+  <img src="WhatsApp_Image_2026-05-12_at_20_15_29.jpeg" alt="Excavator on road">
+  <img src="WhatsApp_Image_2026-05-12_at_20_14_53.jpeg" alt="Deteriorated road">
+  <img src="WhatsApp_Image_2026-05-12_at_20_14_54.jpeg" alt="Gravel stockpile">
+  <img src="WhatsApp_Image_2026-05-12_at_20_15_11__1_.jpeg" alt="Road near building">
+  <img src="WhatsApp_Image_2026-06-06_at_15_41_32__1_.jpeg" alt="Active Komatsu excavator">
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+<!-- ═══ COL 1 ═══ -->
+<div class="col">
+
+  <!-- INTRODUCTION -->
+  <div class="card">
+    <div class="ch ch-navy">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>1. Introduction</span>
+    </div>
+    <div class="cb">
+      <div class="stats">
+        <div class="stat"><div class="sn">50%</div><div class="sl">Overall progress</div></div>
+        <div class="stat"><div class="sn">43</div><div class="sl">Total tasks</div></div>
+        <div class="stat"><div class="sn">6.5<span style="font-size:13px">km</span></div><div class="sl">V-drain length</div></div>
+        <div class="stat"><div class="sn">19</div><div class="sl">Tasks complete</div></div>
+      </div>
+      <div class="dv"></div>
+      <!-- PROBLEM → SOLUTION DIAGRAM -->
+      <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px">
+        <div style="background:#FCDADA;border-radius:3px;padding:7px 10px;font-size:10.5px">
+          <div style="font-weight:700;color:#7B1A1A;margin-bottom:2px">❌ Current problem</div>
+          No structured PM · Informal tracking · No risk register · Unclear roles
+        </div>
+        <div style="text-align:center;font-size:16px;color:var(--navy);line-height:1">↓</div>
+        <div style="background:#D4EDDA;border-radius:3px;padding:7px 10px;font-size:10.5px">
+          <div style="font-weight:700;color:#1A5C30;margin-bottom:2px">✓ Our solution</div>
+          WBS · Gantt · Risk register · Dashboard · Communication plan
+        </div>
+      </div>
+      <div class="dv"></div>
+      <div style="font-size:10.5px;color:var(--muted)">Contract issued <strong style="color:var(--text)">Jan 2026</strong> to Ms. Mentsang Construction. Student team acts as independent PM advisors, not construction supervisors.</div>
+    </div>
+  </div>
+
+  <!-- LITERATURE REVIEW -->
+  <div class="card">
+    <div class="ch ch-blue">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zm-1 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V6h10v2z"/></svg>
+      <span>2. Literature Review</span>
+    </div>
+    <div class="cb">
+      <!-- 4 citation cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="border:1px solid var(--border);border-radius:3px;padding:7px 9px;background:var(--goldpale)">
+          <div style="font-size:9px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">World Bank, 2016</div>
+          <div style="font-size:10px;color:var(--text)">Rural roads cut transport costs &amp; boost agricultural productivity</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:3px;padding:7px 9px;background:var(--goldpale)">
+          <div style="font-size:9px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">PMI, 2021</div>
+          <div style="font-size:10px;color:var(--text)">Structured planning, stakeholder engagement &amp; risk management are critical</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:3px;padding:7px 9px;background:var(--goldpale)">
+          <div style="font-size:9px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">ADB, 2019</div>
+          <div style="font-size:10px;color:var(--text)">Developing-region projects face budget &amp; coordination challenges</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:3px;padding:7px 9px;background:var(--goldpale)">
+          <div style="font-size:9px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Chambers, 1997</div>
+          <div style="font-size:10px;color:var(--text)">Community participation improves project sustainability</div>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <div style="font-size:10px;color:var(--muted);font-style:italic">Technical construction alone is insufficient — structured PM is equally critical for rural infrastructure success.</div>
+    </div>
+  </div>
+
+  <!-- WBS TREE -->
+  <div class="card">
+    <div class="ch ch-navy">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+      <span>Work Breakdown Structure</span>
+    </div>
+    <div class="cb">
+      <div class="wbs-item"><div class="wdot" style="background:var(--navy)">1</div><span style="font-size:11px;font-weight:600">Initiation &amp; Planning</span></div>
+      <div class="wsub">Contract signing · Site survey · Schedule · Mobilisation</div>
+      <div class="wbs-item"><div class="wdot" style="background:var(--blue)">2</div><span style="font-size:11px;font-weight:600">Site Mobilisation</span></div>
+      <div class="wsub">Machinery · Materials · Site office · Worker logistics</div>
+      <div class="wbs-item"><div class="wdot" style="background:var(--gold);color:var(--navy)">3</div><span style="font-size:11px;font-weight:600">Site Preparation</span></div>
+      <div class="wsub">Vegetation clearing · Earthwork · Road alignment</div>
+      <div class="wbs-item"><div class="wdot" style="background:var(--red)">4</div><span style="font-size:11px;font-weight:600">Subgrade Preparation</span></div>
+      <div class="wsub">Excavation · Compaction · Camber formation</div>
+      <div class="wbs-item"><div class="wdot" style="background:var(--teal)">5</div><span style="font-size:11px;font-weight:600">GSB Works</span></div>
+      <div class="wsub">100mm layers · Watering · Compaction · Leveling</div>
+      <div class="wbs-item"><div class="wdot" style="background:var(--navy2)">6</div><span style="font-size:11px;font-weight:600">Drainage Construction</span></div>
+      <div class="wsub">Side drains · Culverts · Slope protection</div>
+      <div class="wbs-item"><div class="wdot" style="background:#888">7</div><span style="font-size:11px;font-weight:600">Finishing &amp; Handover</span></div>
+      <div class="wsub">Final compaction · Inspection · Documentation</div>
+    </div>
+  </div>
+
+</div><!-- end col 1 -->
+
+<!-- ═══ COL 2 ═══ -->
+<div class="col">
+
+  <!-- METHODOLOGY -->
+  <div class="card">
+    <div class="ch ch-red">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C7.81 18 6 15.21 6 12c0-4.08 3.05-7.44 7-7.93V2.05z"/></svg>
+      <span>3. Methodology — Predictive PM Approach</span>
+    </div>
+    <div class="cb">
+      <div class="phases">
+        <div class="phase">
+          <div class="pnum">1</div>
+          <div><div class="ptitle">Initiation</div><div class="pdesc">Define scope · identify stakeholders · establish communication channels</div></div>
+        </div>
+        <div class="phase">
+          <div class="pnum">2</div>
+          <div><div class="ptitle">Planning</div><div class="pdesc">WBS · Gantt chart · RACI matrix · risk register · communication plan</div></div>
+        </div>
+        <div class="phase">
+          <div class="pnum">3</div>
+          <div><div class="ptitle">Execution &amp; Field Observation</div><div class="pdesc">Site visits · GSB &amp; drainage observation · document activities</div></div>
+        </div>
+        <div class="phase">
+          <div class="pnum">4</div>
+          <div><div class="ptitle">Monitoring &amp; Controlling</div><div class="pdesc">KPI dashboards · progress reports · risk register updates</div></div>
+        </div>
+        <div class="phase">
+          <div class="pnum">5</div>
+          <div><div class="ptitle">Closure &amp; Evaluation</div><div class="pdesc">Final report · website · PM templates · community training</div></div>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <!-- TOOLS ROW -->
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        <span style="background:var(--goldpale);border:1px solid var(--border);border-radius:2px;padding:2px 7px;font-size:9.5px;font-weight:600;color:var(--navy)">WBS · Draw.io</span>
+        <span style="background:var(--goldpale);border:1px solid var(--border);border-radius:2px;padding:2px 7px;font-size:9.5px;font-weight:600;color:var(--navy)">Gantt · MS Project</span>
+        <span style="background:var(--goldpale);border:1px solid var(--border);border-radius:2px;padding:2px 7px;font-size:9.5px;font-weight:600;color:var(--navy)">Risk Register · Excel</span>
+        <span style="background:var(--goldpale);border:1px solid var(--border);border-radius:2px;padding:2px 7px;font-size:9.5px;font-weight:600;color:var(--navy)">Stakeholder Matrix · Excel</span>
+        <span style="background:var(--goldpale);border:1px solid var(--border);border-radius:2px;padding:2px 7px;font-size:9.5px;font-weight:600;color:var(--navy)">Dashboard · Excel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GANTT CHART -->
+  <div class="card">
+    <div class="ch ch-navy">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 4h12v2H3V7zm0 4h15v2H3v-2zm0 4h9v2H3v-2z"/></svg>
+      <span>Project Schedule — Gantt Summary</span>
+    </div>
+    <div class="cb">
+      <div class="gantt-row"><span class="gl">1. Initiation</span><div class="gtrack"><div class="gbar fill-g" style="left:0;width:12%"></div></div><span class="gpct" style="color:var(--teal)">100%</span></div>
+      <div class="gantt-row"><span class="gl">2. Mobilisation</span><div class="gtrack"><div class="gbar fill-g" style="left:12%;width:10%"></div></div><span class="gpct" style="color:var(--teal)">100%</span></div>
+      <div class="gantt-row"><span class="gl">3. Site Prep</span><div class="gtrack"><div class="gbar fill-g" style="left:22%;width:13%"></div></div><span class="gpct" style="color:var(--teal)">100%</span></div>
+      <div class="gantt-row"><span class="gl">4. Subgrade</span><div class="gtrack"><div class="gbar" style="left:35%;width:14%;background:var(--gold)"></div></div><span class="gpct" style="color:var(--gold)">75%</span></div>
+      <div class="gantt-row"><span class="gl">5. GSB Works</span><div class="gtrack"><div class="gbar" style="left:49%;width:18%;background:var(--blue)"></div></div><span class="gpct" style="color:var(--blue)">30%</span></div>
+      <div class="gantt-row"><span class="gl">6. Drainage</span><div class="gtrack"><div class="gbar" style="left:55%;width:20%;background:var(--red)"></div></div><span class="gpct" style="color:var(--red)">20%</span></div>
+      <div class="gantt-row"><span class="gl">7. Finishing</span><div class="gtrack"><div class="gbar" style="left:75%;width:13%;background:#bbb"></div></div><span class="gpct">0%</span></div>
+      <div class="gantt-row"><span class="gl">8–9. Closure</span><div class="gtrack"><div class="gbar" style="left:88%;width:12%;background:#bbb"></div></div><span class="gpct">0%</span></div>
+      <div style="display:flex;gap:12px;margin-top:7px;font-size:9px;color:var(--muted)">
+        <span><span style="display:inline-block;width:9px;height:9px;background:var(--teal);border-radius:2px;margin-right:3px"></span>Complete</span>
+        <span><span style="display:inline-block;width:9px;height:9px;background:var(--gold);border-radius:2px;margin-right:3px"></span>In progress</span>
+        <span><span style="display:inline-block;width:9px;height:9px;background:#bbb;border-radius:2px;margin-right:3px"></span>Upcoming</span>
+        <span style="margin-left:auto">Feb — Sep 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAKEHOLDERS -->
+  <div class="card">
+    <div class="ch ch-blue">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>Stakeholder Analysis</span>
+    </div>
+    <div class="cb">
+      <div class="shgrid">
+        <div class="shcard"><div class="shn">Trashigang Dzongkhag</div><div class="shr">Owner &amp; funder</div><div class="shpills"><span class="pill pill-r">High influence</span><span class="pill pill-r">High interest</span></div></div>
+        <div class="shcard"><div class="shn">Kanglung Gewog</div><div class="shr">Admin liaison</div><div class="shpills"><span class="pill pill-r">High influence</span><span class="pill pill-r">High interest</span></div></div>
+        <div class="shcard"><div class="shn">Ms. Mentsang Construction</div><div class="shr">Contractor</div><div class="shpills"><span class="pill pill-r">High influence</span><span class="pill pill-r">High interest</span></div></div>
+        <div class="shcard"><div class="shn">Site Engineer</div><div class="shr">Technical oversight</div><div class="shpills"><span class="pill pill-a">Med influence</span><span class="pill pill-r">High interest</span></div></div>
+        <div class="shcard"><div class="shn">Local Community</div><div class="shr">Beneficiaries</div><div class="shpills"><span class="pill pill-a">Med influence</span><span class="pill pill-r">High interest</span></div></div>
+        <div class="shcard"><div class="shn">Construction Workers</div><div class="shr">Labour</div><div class="shpills"><span class="pill pill-g">Low influence</span><span class="pill pill-a">Med interest</span></div></div>
+      </div>
+      <div class="dv"></div>
+      <!-- Communication mini-table -->
+      <div class="comm-row"><div class="comm-icon">👥</div><div class="comm-lbl">Team meetings</div><div class="comm-detail">Weekly · Face-to-face</div></div>
+      <div class="comm-row"><div class="comm-icon">📋</div><div class="comm-lbl">Progress reports</div><div class="comm-detail">Weekly · Written · Client &amp; supervisor</div></div>
+      <div class="comm-row"><div class="comm-icon">🏛</div><div class="comm-lbl">Stakeholder meetings</div><div class="comm-detail">Monthly · Face-to-face</div></div>
+      <div class="comm-row"><div class="comm-icon">🎓</div><div class="comm-lbl">Final presentation</div><div class="comm-detail">End of semester · All stakeholders</div></div>
+    </div>
+  </div>
+
+</div><!-- end col 2 -->
+
+<!-- ═══ COL 3 ═══ -->
+<div class="col">
+
+  <!-- RESULTS — KPI DASHBOARD -->
+  <div class="card">
+    <div class="ch ch-teal">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      <span>4. Results — KPI Dashboard</span>
+    </div>
+    <div class="cb">
+      <div class="health-ring">
+        <svg width="60" height="60" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#E5E0D5" stroke-width="7"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#1D9E75" stroke-width="7"
+            stroke-dasharray="132.7" stroke-dashoffset="15.8" stroke-linecap="round"
+            transform="rotate(-90 30 30)"/>
+          <text x="30" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#1D9E75" font-family="DM Sans,sans-serif">88%</text>
+        </svg>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--navy)">Overall project health</div>
+          <div style="font-size:10px;color:var(--muted)">6 of 7 KPI categories on track</div>
+        </div>
+      </div>
+
+      <div class="prog">
+        <div class="prog-row"><span class="prog-lbl">Planning structure</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Progress visibility</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Stakeholder comms</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Risk monitoring</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Documentation</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Reporting</span><div class="prog-track"><div class="prog-fill fill-g" style="width:100%"></div></div><span class="prog-pct" style="color:var(--teal)">100%</span></div>
+        <div class="prog-row"><span class="prog-lbl">Field quality checks</span><div class="prog-track"><div class="prog-fill fill-a" style="width:17%"></div></div><span class="prog-pct" style="color:var(--red)">17%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK REGISTER -->
+  <div class="card">
+    <div class="ch ch-red">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M1 21L12 2l11 19H1zm12-3v-2h-2v2h2zm0-4V10h-2v4h2z"/></svg>
+      <span>Risk Register — 7 Identified Risks</span>
+    </div>
+    <div class="cb" style="padding:8px 0 8px 0">
+      <table class="rtable">
+        <tr><th style="padding-left:12px">Risk</th><th>Impact</th><th>Likelihood</th><th>Score</th></tr>
+        <tr><td style="padding-left:12px">Labour absenteeism</td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-vr">Very High</span></td><td><span class="pill pill-vr">20</span></td></tr>
+        <tr><td style="padding-left:12px">Monsoon disruption</td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-r">16</span></td></tr>
+        <tr><td style="padding-left:12px">Equipment breakdown</td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-a">Medium</span></td><td><span class="pill pill-r">12</span></td></tr>
+        <tr><td style="padding-left:12px">Material shortage</td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-a">Medium</span></td><td><span class="pill pill-r">12</span></td></tr>
+        <tr><td style="padding-left:12px">Environmental damage</td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-a">Medium</span></td><td><span class="pill pill-r">12</span></td></tr>
+        <tr><td style="padding-left:12px">Resource wastage</td><td><span class="pill pill-a">Low</span></td><td><span class="pill pill-r">High</span></td><td><span class="pill pill-a">8</span></td></tr>
+        <tr><td style="padding-left:12px">Drain sedimentation</td><td><span class="pill pill-a">Medium</span></td><td><span class="pill pill-a">Medium</span></td><td><span class="pill pill-g">—</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- DISCUSSION + CONCLUSION -->
+  <div class="card">
+    <div class="ch ch-navy">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/></svg>
+      <span>5. Discussion &amp; Conclusion</span>
+    </div>
+    <div class="cb">
+      <div class="rcard"><strong>PM tools improved transparency</strong>WBS &amp; dashboards replaced informal tracking with data-driven oversight.</div>
+      <div class="rcard"><strong>Risk-register proved critical</strong>Labour (score 20) &amp; monsoon (16) identified early — mitigation planned before monsoon onset.</div>
+      <div class="rcard"><strong>Field quality checks remain a gap</strong>17% completion highlights on-ground access limits for student teams.</div>
+      <div class="rcard"><strong>Stakeholder coordination improved</strong>RACI matrix formalised previously informal roles across Gewog, Dzongkhag &amp; contractor.</div>
+      <div class="concl">
+        <strong>Conclusion:</strong> Structured PM tools — even in an advisory role — substantively improve infrastructure governance. The <strong>website, PM template repository &amp; training package</strong> provide reusable assets for future Dzongkhag road projects, institutionalising good practice.
+      </div>
+      <div class="dv"></div>
+      <!-- Final deliverables visual -->
+      <div style="font-size:10px;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px">Final deliverables</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;background:var(--goldpale);border:1px solid var(--border);border-radius:3px;padding:8px;text-align:center;font-size:10px">
+          <div style="font-size:20px;margin-bottom:4px">🌐</div>
+          <div style="font-weight:700;color:var(--navy)">Website</div>
+          <div style="color:var(--muted);font-size:9.5px">Progress dashboard</div>
+        </div>
+        <div style="flex:1;background:var(--goldpale);border:1px solid var(--border);border-radius:3px;padding:8px;text-align:center;font-size:10px">
+          <div style="font-size:20px;margin-bottom:4px">📁</div>
+          <div style="font-weight:700;color:var(--navy)">PM Templates</div>
+          <div style="color:var(--muted);font-size:9.5px">Reusable repository</div>
+        </div>
+        <div style="flex:1;background:var(--goldpale);border:1px solid var(--border);border-radius:3px;padding:8px;text-align:center;font-size:10px">
+          <div style="font-size:20px;margin-bottom:4px">🎓</div>
+          <div style="font-weight:700;color:var(--navy)">Training</div>
+          <div style="color:var(--muted);font-size:9.5px">Community package</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end col 3 -->
+</div><!-- end body -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <strong>Sherubtse College · Industry Capstone Project · DCPM – CRD304 · 2026</strong><br>
+    Supervisors: Yeshey Wangmo &amp; Sonam Zangpo &nbsp;|&nbsp; Client: Kanglung Gewog Administration, Trashigang Dzongkhag
+  </div>
+  <div style="text-align:right">
+    <div style="color:var(--gold);font-size:10px"></div>
+    <div style="font-size:9.5px;margin-top:2px">Contract Value: Nu. 16,895,760.50 &nbsp;·&nbsp; Feb 1 – Sep 30, 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
